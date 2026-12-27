@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Little Princess • Period Comfort Zone</title>
+<style>
+:root{color-scheme:light;--deep:#a84470;--ink:#63384d;--ink2:#89546d;--muted:#806072;--line:#f7d5e2;--soft:#fff5f9;--soft2:#ffe0ec;--field:#fffafd;--surface:#ffffff;--cardbg:#ffffffd9;--a1:#ee9fbd;--a2:#d975a0;--bgA:#ffe0ec;--bgB:#fce7f2;--bg1:#fff8fb;--bg2:#fff0f5;--bg3:#fff9fc;--dash:#e9a9c2;--water:#e3f3ff;--waterb:#a9d4f5;--shadow:0 14px 38px rgba(166,74,112,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,var(--bgA) 0,transparent 28%),radial-gradient(circle at 90% 18%,var(--bgB) 0,transparent 25%),linear-gradient(145deg,var(--bg1),var(--bg2) 55%,var(--bg3));min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1080px;margin:auto;padding:22px 18px 60px}.top{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.3px;color:var(--deep)}.pill{border:1px solid var(--line);background:var(--cardbg);border-radius:999px;padding:9px 13px;color:var(--deep);font-size:13px}
+.hero{text-align:center;padding:45px 16px 32px}.eyebrow{display:inline-block;background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:99px;color:var(--deep);font-size:13px}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.04;margin:17px 0 12px;color:var(--deep);letter-spacing:-1.8px}.hero p{max-width:600px;margin:0 auto;color:var(--muted);line-height:1.7}.hero .heart{font-size:34px;display:block;margin-bottom:7px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:white;font-weight:750;box-shadow:0 8px 18px #e7a0bb55;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:var(--surface);color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:var(--soft);color:var(--deep);box-shadow:none;border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--cardbg);border:1px solid var(--line);border-radius:23px;padding:21px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}.card h2{font-size:19px;margin:0 0 7px;color:var(--deep)}.muted{color:var(--muted);font-size:14px;line-height:1.6}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}.mood{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:13px 5px;color:var(--ink);font-size:13px}.mood span{display:block;font-size:25px;margin-bottom:6px}.mood.active{background:var(--soft2);border:2px solid var(--a1)}.response{margin-top:13px;padding:13px 15px;background:var(--soft);border-radius:15px;min-height:48px;color:var(--ink2);line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.tile{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px}.tile b{display:block;color:var(--deep);margin-bottom:5px}.tile small{color:var(--muted);line-height:1.5}.note{background:linear-gradient(135deg,var(--bg1),var(--soft2));border:1px dashed var(--dash);border-radius:18px;padding:18px;margin-top:14px;min-height:95px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.6;color:var(--ink2)}
+.breath-wrap{text-align:center;padding:10px}.orb{width:132px;height:132px;border-radius:50%;margin:18px auto;background:radial-gradient(circle at 35% 30%,#fff,#f8b6ce 70%);box-shadow:0 0 0 13px var(--soft2),0 0 0 25px var(--soft);display:grid;place-items:center;color:var(--ink2);font-weight:800}.orb.go{animation:breathe 8s ease-in-out infinite}@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1.16)}}
+textarea,input{width:100%;border:1px solid var(--line);background:var(--field);border-radius:14px;padding:12px;color:var(--ink);outline:none}textarea{min-height:85px;resize:vertical}.message-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.message-chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 11px;font-size:13px}
+.music-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:var(--muted);margin-top:8px}.sos{background:linear-gradient(135deg,#fff0f4,#ffe1e9);border:1px solid #f3b5c9;text-align:center}.sos .btn{background:linear-gradient(135deg,#d96b91,#b94e79);font-size:16px;padding:14px 23px}.sos p{max-width:560px;margin:8px auto 16px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 8px 0}.tiny{font-size:12px;color:var(--muted);line-height:1.55}.modal{position:fixed;inset:0;background:#48223477;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{background:var(--field);border-radius:24px;padding:23px;max-width:420px;width:100%;box-shadow:0 20px 60px #52223b44}.modalbox h3{color:var(--deep);margin-top:0}.modalbox label{display:block;font-size:13px;margin:12px 0 6px;color:var(--ink2)}
+.glasses{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:14px}.glass{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 0;font-size:20px;opacity:.55;transition:.2s}.glass.on{background:var(--water);border-color:var(--waterb);opacity:1;transform:translateY(-2px)}
+
+.stage{position:relative;width:240px;height:240px;margin:14px auto 8px}
+.stage .ring{position:absolute;inset:0;width:100%;height:100%}
+.ring-bg{fill:none;stroke:var(--soft2);stroke-width:5}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.rip{position:absolute;inset:20%;border:2px solid #f3a9c6;border-radius:50%;opacity:0}
+.stage.go .rip{animation:rip 5s ease-out infinite}.stage.go .r2{animation-delay:2.5s}
+@keyframes rip{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.petals{position:absolute;inset:0}.stage.go .petals{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.petalwrap{position:absolute;inset:0;transition:transform 5s ease-in-out}
+.stage.in .petalwrap{transform:scale(1.1);transition-duration:4s}.stage.out .petalwrap{transform:scale(.72);transition-duration:6s}
+.petalwrap i{position:absolute;left:50%;top:50%;width:56px;height:96px;margin-left:-28px;margin-top:-96px;transform-origin:50% 100%;transform:rotate(var(--a));border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(to top,#f9b9d0aa,#ffe3ee66);border:1px solid #f6c2d5}
+.orb2{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f8b6ce 72%);box-shadow:0 0 28px #f5a9c5aa,0 0 0 8px #ffffff88;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a3556;transition:transform 5s ease-in-out}
+.stage.in .orb2{transform:scale(1.22);transition-duration:4s}.stage.out .orb2{transform:scale(.86);transition-duration:6s}
+.ptxt{font-weight:800;font-size:14px}.count{font-size:26px;font-weight:800;line-height:1.1;min-height:28px}
+.sp{position:absolute;bottom:10%;left:var(--x);color:#f0a0bf;font-size:13px;opacity:0;font-style:normal}
+.stage.go .sp{animation:rise 6s ease-in infinite;animation-delay:var(--d)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-190px);opacity:0}}
+.hist{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:8px}.hday{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:8px 0;text-align:center}.hday small{display:block;font-size:11px;color:var(--muted)}.hday span{font-size:22px}.hday.today{border:2px solid var(--a1);background:var(--soft2)}
+.hugbox{text-align:center}.hugemoji{font-size:64px;animation:float 2.5s ease-in-out infinite}.hugbox p{color:var(--ink2);line-height:1.6}
+.hfly{position:fixed;bottom:-30px;font-size:22px;pointer-events:none;z-index:11;animation:hup 3.2s ease-in forwards}
+@keyframes hup{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-95vh) scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.stage.go .petals,.stage.go .rip,.stage.go .sp,.hero .heart{animation:none}}
+@media(max-width:720px){.ybody{flex-direction:column}.gwrap{flex-direction:column;align-items:stretch}.gjar{display:flex;align-items:center;justify-content:center;gap:10px}.gemo{font-size:44px}.grow{flex-direction:column}.span8,.span4,.span6{grid-column:span 12}.hero{padding-top:34px}.moods{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.card{padding:18px}.tiles{grid-template-columns:1fr}.glasses{grid-template-columns:repeat(4,1fr)}.stage{width:220px;height:220px}}
+
+html[data-theme="lavender"]{--deep:#6f4fa0;--ink:#3f3358;--ink2:#62508a;--muted:#6f6290;--line:#e3d9f5;--soft:#f6f1ff;--soft2:#e9dcff;--field:#fbf9ff;--a1:#b79cf0;--a2:#8e6bd6;--bgA:#e9dcff;--bgB:#efe6ff;--bg1:#faf7ff;--bg2:#f3ecff;--bg3:#fbf8ff;--dash:#c5b0ee;--shadow:0 14px 38px rgba(111,79,160,.13)}
+html[data-theme="peach"]{--deep:#c0613a;--ink:#5a3a2c;--ink2:#8a5842;--muted:#856655;--line:#fbdcc8;--soft:#fff4ec;--soft2:#ffe3d1;--field:#fffaf6;--a1:#f6b08a;--a2:#e8895a;--bgA:#ffe3d1;--bgB:#fff0e3;--bg1:#fffaf6;--bg2:#fff2e8;--bg3:#fffbf8;--dash:#f0b999;--shadow:0 14px 38px rgba(192,97,58,.13)}
+html[data-theme="night"]{color-scheme:dark;--deep:#f3b4d2;--ink:#f1e4ee;--ink2:#e5c9da;--muted:#b9a2b3;--line:#4a3350;--soft:#2f2036;--soft2:#43294a;--field:#281b2e;--surface:#2f2036;--cardbg:#2a1c31dd;--a1:#c4719f;--a2:#a24d83;--bgA:#3a2342;--bgB:#2e1e38;--bg1:#1d131f;--bg2:#221626;--bg3:#1a111c;--dash:#7a4d73;--water:#25435c;--waterb:#4f86ad;--shadow:0 14px 38px rgba(0,0,0,.4)}
+.themes{display:flex;gap:8px;align-items:center}.sw{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);padding:0;transition:.2s}.sw:hover{transform:scale(1.12)}.sw.on{box-shadow:0 0 0 2px var(--a2)}
+.ytabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ytab{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 13px;font-size:13px}.ytab.active{background:var(--soft2);border:2px solid var(--a1);padding:7px 12px}
+.ybody{display:flex;gap:16px;align-items:flex-start;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}.yemo{font-size:52px;line-height:1}.ybody h3{margin:0 0 4px;color:var(--deep)}.ybody ol{margin:8px 0 0;padding-left:20px;line-height:1.7;color:var(--ink2);font-size:14px}
+.ytimer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.ytime{font-size:28px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums;min-width:90px}
+.trk{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 13px;font-size:13px}.trk.active{background:var(--soft2);border:2px solid var(--a1);padding:7px 12px}
+select{width:100%;border:1px solid var(--line);background:var(--field);border-radius:14px;padding:10px;color:var(--ink);margin-top:6px}
+.btn.secondary.on{background:var(--soft2);border-color:var(--a1)}
+.remind{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--bg1),var(--soft2));border:1px solid var(--a1)}.remind.soon{border:2px solid var(--a2)}.remind-ic{font-size:30px}.remind b{color:var(--deep)}
+
+.dump-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dumpfly{position:absolute;left:50%;top:60%;transform:translateX(-50%);max-width:82%;padding:12px 16px;border-radius:18px;background:var(--soft2);border:1px solid var(--a1);color:var(--ink2);font-size:14px;line-height:1.5;text-align:center;word-break:break-word;animation:dumpup 4.2s ease-in forwards}
+@keyframes dumpup{0%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-420px) scale(.5) rotate(-4deg)}}
+.dumpb{position:absolute;bottom:-20px;font-size:28px;opacity:0;animation:dumpb var(--d,4s) ease-in forwards}
+@keyframes dumpb{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-520px);opacity:0}}
+.bubstage{position:relative;height:260px;margin-top:14px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,var(--soft),var(--soft2));border:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bub{position:absolute;bottom:0;cursor:pointer;animation:bubup linear forwards}
+@keyframes bubup{from{transform:translateY(100%)}to{transform:translateY(calc(-1 * var(--h,260px) - 4px))}}
+.bubm{width:100%;height:100%;animation:sway ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.bubi{position:relative;width:100%;height:100%;border-radius:50%;border:1.5px solid #ffffffaa;box-shadow:inset -6px -8px 14px #ffffff55,inset 6px 6px 12px #ffffff33,0 4px 14px #00000012}
+.bubi::after{content:"";position:absolute;top:14%;left:20%;width:22%;height:14%;border-radius:50%;background:#ffffffcc;transform:rotate(-30deg)}
+.b1{background:radial-gradient(circle at 35% 30%,#ffffffcc,#f9b9d055 60%,#f3a9c577)}.b2{background:radial-gradient(circle at 35% 30%,#ffffffcc,#d8c8ff55 60%,#b79cf077)}.b3{background:radial-gradient(circle at 35% 30%,#ffffffcc,#bfe3ff55 60%,#8ec6f077)}.b4{background:radial-gradient(circle at 35% 30%,#ffffffcc,#c9f0dc55 60%,#8fdcb877)}
+.bubi.pop{animation:bpop .26s ease-out forwards}@keyframes bpop{to{transform:scale(1.5);opacity:0}}
+.part{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--a1);pointer-events:none;animation:part .55s ease-out forwards}@keyframes part{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bubm{animation:none}.dumpfly,.dumpb{animation:none;opacity:0}}
+.gwrap{display:flex;gap:18px;margin-top:14px;align-items:flex-start}.gjar{text-align:center;min-width:96px}.gemo{font-size:64px;line-height:1}.gcount{font-size:13px;color:var(--deep);font-weight:700;margin-top:4px}.gmain{flex:1;min-width:0}.grow{display:flex;gap:10px}.grow input{flex:1}.grow .btn{white-space:nowrap}
+.gpicked{margin-top:12px;background:linear-gradient(135deg,var(--bg1),var(--soft2));border:1px dashed var(--dash);border-radius:16px;padding:14px;color:var(--ink2);line-height:1.6;text-align:center}.gx{background:none;color:var(--muted);margin-left:6px;padding:0 2px;font-size:14px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg1);margin-bottom:14px}.nav a{white-space:nowrap;text-decoration:none;color:var(--deep);border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 13px;font-size:13px}.card{scroll-margin-top:60px}html[data-theme="night"] .sos{background:var(--soft2);border-color:var(--a1)}.sos ul{text-align:left;max-width:560px;margin:10px auto;line-height:1.8}
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px;align-items:start}summary{cursor:pointer}.bubstage{height:360px;touch-action:pan-y}.special{display:grid;place-items:center;font-size:20px;box-shadow:0 0 16px var(--a1)}
+.tface{font-size:72px;text-align:center;animation:float 3s ease-in-out infinite}.tchat{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}.tmsg{max-width:80%;padding:10px 14px;border-radius:18px;background:var(--soft);border:1px solid var(--line);line-height:1.5;word-break:break-word;align-self:flex-start}.tmsg.me{align-self:flex-end;background:var(--soft2)}@media(prefers-reduced-motion:reduce){.tface{animation:none}}
+#teddyCard{display:none}#teddyCard.open{display:block;position:fixed;inset:0;z-index:9;overflow-y:auto;border-radius:0;background:var(--bg1);padding:24px max(18px,calc(50% - 300px))}#tFab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8}.footer{padding-bottom:80px}
+.tface{width:190px;margin:0 auto 10px;line-height:0;position:relative}.tface svg{width:100%;overflow:visible}
+#teddyCard.open{background:radial-gradient(circle at 50% 18%,var(--soft2),var(--bg1) 60%);animation:tin .4s ease-out}@keyframes tin{from{opacity:0;transform:translateY(30px)}}#teddyCard>*{position:relative}
+#teddyCard>.tsky{position:fixed;inset:0;pointer-events:none;overflow:hidden}.tsky i{position:absolute;bottom:-30px;font-style:normal;opacity:0;animation:tdrift 9s linear infinite}@keyframes tdrift{15%,70%{opacity:.6}100%{transform:translateY(-100vh);opacity:0}}
+.eyes{transform-origin:100px 84px;animation:blink 4.5s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.mouth{opacity:0;transform-origin:100px 127px}.talk .mouth{opacity:1;animation:talk .38s ease-in-out infinite alternate}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.listen .ears{animation:ears .7s ease-in-out infinite alternate}@keyframes ears{to{transform:translateY(-6px)}}
+.tface.listen::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--a1);animation:ring 1.4s ease-out infinite}@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+.tmsg{animation:pop .3s ease-out}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.still .tsky{display:none}
+@media(prefers-reduced-motion:reduce){#teddyCard *,#teddyCard.open{animation:none!important}.tsky{display:none}}
+#lock{display:none;position:fixed;inset:0;z-index:50;background:var(--bg1);align-items:center;justify-content:center;padding:18px;text-align:center}.locked #lock{display:flex}.locked .wrap,.locked .modal,.locked #remindBox{visibility:hidden}#lock input,#pinNew{text-align:center;letter-spacing:8px;font-size:22px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:var(--field);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.tabbar button{flex:1;max-width:120px;background:none;color:var(--muted);font-size:20px;border-radius:14px;padding:5px}.tabbar span{display:block;font-size:12px}.tabbar button.on{background:var(--soft2);color:var(--deep);font-weight:800}.tabhide{display:none!important}#tFab{display:none}.footer{padding-bottom:90px}
+.bubstage.paused *{animation-play-state:paused!important}.bubstage.paused{opacity:.7}
+#teddyCard>#tClose{position:relative;z-index:3}
+.pkeys{display:flex;height:150px;margin-top:12px;max-width:560px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pkeys button{flex:1;border:1px solid #999;border-radius:0 0 8px 8px;background:#fff;padding:0;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pkeys button.black{flex:none;width:9%;margin:0 -4.5%;height:62%;background:#241522;z-index:1;border-color:#241522}
+.pkeys button.on{background:#f49aa8}
+#pianoCard{margin-top:24px}
+#diGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}#diGrid button{min-width:0;height:46px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font-size:11px;cursor:pointer}#diGrid button.sel{border:2px solid #d9668f}#diGrid button:disabled{opacity:.35}
+*{-webkit-tap-highlight-color:transparent}
+button,summary,label,a,[role=button],[onclick],#bubCard,#bubCard *,.pkeys{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+*:focus:not(:focus-visible){outline:none}
+button:focus:not(:focus-visible){outline:none}
+</style>
+<script>try{var _t=localStorage.getItem("pcz_theme");if(_t)document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<script>try{if(localStorage.getItem("pcz_pin"))document.documentElement.classList.add("locked")}catch(e){}</script>
+</head>
+<body>
+<div id="lock" role="dialog" aria-label="Enter PIN"><div class="modalbox"><h3>🔒 Enter your PIN</h3><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4 digit PIN"><div class="tiny" id="pinMsg" style="margin:10px 0" aria-live="polite"></div><button class="btn ghost" id="pinForgot">Forgot PIN?</button></div></div>
+<div class="wrap">
+  <header class="top"><div class="brand">♡ A Little Space For You</div><div class="themes" id="themes" role="group" aria-label="Choose a theme"><button class="sw" data-t="pink" style="--c:linear-gradient(135deg,#f5a9c5,#d975a0)" aria-label="Pink theme" title="Pink"></button><button class="sw" data-t="lavender" style="--c:linear-gradient(135deg,#c9b3f5,#8e6bd6)" aria-label="Lavender theme" title="Lavender"></button><button class="sw" data-t="peach" style="--c:linear-gradient(135deg,#f9c4a3,#e8895a)" aria-label="Peach theme" title="Peach"></button><button class="sw" data-t="night" style="--c:linear-gradient(135deg,#4a3350,#1d131f)" aria-label="Night theme" title="Night"></button></div>
+  <button class="pill" id="langBtn">Hinglish</button><button class="pill" id="settingsBtn">⚙ Comfort settings</button></header>
+  <section class="hero">
+    <span class="heart">🎀</span><span class="eyebrow">your own little comfort corner</span>
+    <h1>Hey, <span id="heroName">Little princess</span>!</h1>
+    <p>Take a breath, get cozy, and be gentle with yourself today. You don't have to do everything. You deserve care, softness, and a little extra love. 💗</p>
+    <div class="hero-actions"><button class="btn" onclick="document.querySelector('#moodCard').scrollIntoView({behavior:'smooth'})">How am I feeling?</button><button class="btn secondary" id="hugBtn">I need a hug 🧸</button></div>
+  </section>
+  <main class="grid">
+    <section class="card span12 remind" id="remindBox" style="display:none" role="status"><div class="remind-ic" id="remindIc">🌸</div><div id="remindText" style="flex:1"></div><button class="gx" id="remindX" aria-label="Hide this reminder for today" title="Hide for today">×</button></section>
+    <section class="card span12" id="teddyCard">
+      <button class="pill" id="tClose" style="float:right">✕ Close</button><h2>Talk to Teddy 🧸</h2><div class="muted">Tap the mic and speak. Teddy replies out loud. It is a little automated friend, not a real person. This site does not save the chat, but your browser may send your voice to its speech service.</div>
+      <div class="tsky" aria-hidden="true"><i style="left:6%;animation-delay:0s">💗</i><i style="left:18%;animation-delay:4s">✨</i><i style="left:34%;animation-delay:7s">🌸</i><i style="left:66%;animation-delay:2s">☁️</i><i style="left:80%;animation-delay:5s">💗</i><i style="left:92%;animation-delay:1s">✨</i></div>
+      <div class="tface" id="tFace"><svg viewBox="0 0 200 190" role="img" aria-label="Teddy bear"><g class="ears"><circle cx="52" cy="48" r="26" fill="#c98f65" /><circle cx="148" cy="48" r="26" fill="#c98f65" /><circle cx="52" cy="48" r="13" fill="#f6c1b0" /><circle cx="148" cy="48" r="13" fill="#f6c1b0" /></g><ellipse cx="100" cy="178" rx="55" ry="34" fill="#c98f65"/><circle cx="100" cy="94" r="66" fill="#d9a074"/><g class="eyes"><circle cx="75" cy="84" r="7" fill="#3d2620" /><circle cx="125" cy="84" r="7" fill="#3d2620" /><circle cx="78" cy="81" r="2.4" fill="#fff" /><circle cx="122" cy="81" r="2.4" fill="#fff" /></g><circle cx="56" cy="105" r="9" fill="#f49aa8" opacity=".65"/><circle cx="144" cy="105" r="9" fill="#f49aa8" opacity=".65"/><ellipse cx="100" cy="117" rx="30" ry="24" fill="#f8dfc8"/><ellipse cx="100" cy="106" rx="10" ry="7" fill="#3d2620"/><path d="M87 120q13 11 26 0" fill="none" stroke="#3d2620" stroke-width="3" stroke-linecap="round"/><ellipse class="mouth" cx="100" cy="127" rx="9" ry="7" fill="#7a3540"/><path d="M100 160L74 147v27zM100 160l26-13v27z" fill="#e9799f"/><circle cx="100" cy="160" r="8" fill="#d25c86"/></svg></div><div class="tchat" id="tChat" aria-live="polite"></div>
+      <div class="tchips"><button class="trk tq">Cramps pain</button><button class="trk tq">Late period</button><button class="trk tq">What to eat</button><button class="trk tq">PMS mood</button><button class="trk tq">Heavy bleeding</button></div>
+      <div style="text-align:center;margin-top:10px"><button class="btn" id="tMic" style="font-size:18px;padding:16px 28px">🎤 Tap and speak</button><div class="tiny" id="tStat" style="margin-top:8px"></div></div>
+      <div style="text-align:center;margin-top:8px"><button class="btn ghost" id="tAgain">🔊 Hear again</button></div>
+      <details style="margin-top:8px"><summary class="tiny">Voice settings</summary><label class="tiny" for="tVoice">Voice</label><select id="tVoice"></select><label class="tiny" for="tRate">Speed (left is slower)</label><input type="range" id="tRate" min="0.7" max="1.1" step="0.05" style="padding:0"></details>
+      <details style="margin-top:8px"><summary class="tiny">Or type instead</summary><div class="grow" style="margin-top:8px"><input id="tIn" maxlength="300" placeholder="Type here..." aria-label="Message to Teddy"><button class="btn" id="tSend">Send 💌</button></div></details>
+      <button class="btn ghost" id="tHug" style="margin-top:10px">Hug Teddy 🤗</button>
+    </section>
+    <section class="card span8" id="moodCard">
+      <h2>How are you feeling today? 🌸</h2><div class="muted">Choose whatever feels closest. No judgement here.</div>
+      <div class="moods">
+        <button class="mood" data-mood="low"><span>🥺</span>Feeling low</button><button class="mood" data-mood="pain"><span>😭</span>Having pain</button><button class="mood" data-mood="tired"><span>😴</span>Feeling tired</button><button class="mood" data-mood="better"><span>😊</span>Feeling better</button>
+      </div><div class="response" id="moodResponse">Your feelings are welcome here. Pick a mood and I'll leave you a little reminder. 💕</div>
+      <h2 style="margin-top:18px;font-size:16px">Your last 7 days 📅</h2><div class="hist" id="moodHist"></div>
+      <div class="tiny" id="moodSummary" style="margin-top:10px"></div>
+      <div style="margin-top:8px"><button class="btn ghost" id="clearMoods" style="padding:8px 13px;font-size:12px">Clear mood history</button><span id="clearConfirm" style="display:none"><span class="tiny">Clear all saved moods? </span><button class="btn ghost" id="clearYes" style="padding:8px 13px;font-size:12px">Yes, clear</button> <button class="btn ghost" id="clearNo" style="padding:8px 13px;font-size:12px">Cancel</button></span></div>
+    </section>
+    <section class="card span4">
+      <h2>A tiny reminder 💌</h2><div class="muted">A little kindness, whenever you need it.</div>
+      <div class="note" id="noteText">“You are allowed to slow down. Rest is not something you have to earn.”</div>
+      <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="newNote">Another little note</button></div>
+    </section>
+    <section class="card span6">
+      <h2>Let's breathe together 🫧</h2><div class="muted">A gentle breathing break. Follow the circle: breathe in, then breathe out.</div>
+      <div class="breath-wrap">
+        <div class="stage" id="stage">
+          <svg class="ring" viewBox="0 0 220 220"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a9c5"/><stop offset="1" stop-color="#c8609a"/></linearGradient></defs><circle class="ring-bg" cx="110" cy="110" r="102"/><circle class="ring-fg" id="ringFg" cx="110" cy="110" r="102" transform="rotate(-90 110 110)"/></svg>
+          <div class="rip r1"></div><div class="rip r2"></div>
+          <div class="petals"><div class="petalwrap"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></div></div>
+          <b class="sp" style="--x:18%;--d:0.0s">✦</b><b class="sp" style="--x:32%;--d:1.2s">✦</b><b class="sp" style="--x:48%;--d:2.4s">✦</b><b class="sp" style="--x:62%;--d:0.6s">✦</b><b class="sp" style="--x:76%;--d:1.8s">✦</b><b class="sp" style="--x:86%;--d:3.0s">✦</b>
+          <div class="orb2"><div class="ptxt" id="phaseTxt">Ready?</div><div class="count" id="countTxt"></div></div>
+        </div>
+        <div id="breathText" class="muted">Try a slow, comfortable breath. Stop if you feel dizzy.</div>
+        <button class="btn" id="breathBtn" style="margin-top:12px">Start 1-minute calm</button>
+      </div>
+    </section>
+    <section class="card span6">
+      <h2>Comfort checklist 🧸</h2><div class="muted">Choose what feels good for your body today.</div>
+      <div class="tiles">
+        <div class="tile"><b>♨️ Gentle warmth</b><small>A warm (not hot) heating pad or hot-water bottle on your lower tummy may ease cramps. Wrap it in cloth.</small></div>
+        <div class="tile"><b>🛏️ Rest easy</b><small>Try a comfortable position, a pillow under your knees, and a little quiet time.</small></div>
+        <div class="tile"><b>💧 Sip some water</b><small>Keep water nearby and sip when you feel like it.</small></div>
+        <div class="tile"><b>🧘 Gentle movement</b><small>If it feels okay, try a slow walk or gentle stretching. Don't push through pain.</small></div>
+      </div>
+    </section>
+    <section class="card span6" id="musicCard">
+      <h2>Your cozy soundscape 🎧</h2><div class="muted">Pick a soft melody, then mix in nature sounds. Everything is made live in your browser, so it works offline too.</div>
+      <div class="ytabs" id="trackTabs"></div>
+      <div class="music-controls"><button class="btn" id="musicBtn">▶ Play music</button></div>
+      <div class="muted" style="margin-top:16px;font-size:13px">Nature sounds (mix as many as you like)</div>
+      <div class="music-controls" id="layerBtns" style="margin-top:8px"></div>
+      <div style="margin-top:14px"><label class="tiny" for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="45" style="padding:0;accent-color:#d975a0"></div>
+      <div style="margin-top:12px"><label class="tiny" for="sleepSel">Sleep timer</label><select id="sleepSel"><option value="0">Off</option><option value="15">Stop after 15 minutes</option><option value="30">Stop after 30 minutes</option><option value="60">Stop after 1 hour</option></select></div>
+      <div class="status" id="musicStatus">Tap play to start. Your phone/browser may need a tap before sound can begin.</div>
+    </section>
+    
+    <section class="card span6" id="cycleCard">
+      <h2>Cycle tracker 🌙</h2><div class="muted">Add your last period's start date and I'll estimate what's next. It stays on this device.</div>
+      <label class="tiny" for="lastDate" style="display:block;margin-top:12px">Last period started on</label>
+      <input type="date" id="lastDate">
+      <div style="display:flex;gap:10px;margin-top:10px"><div style="flex:1"><label class="tiny" for="cycleLen">Cycle length (days)</label><input type="number" id="cycleLen" min="21" max="45" value="28"></div><div style="flex:1"><label class="tiny" for="periodLen">Period length (days)</label><input type="number" id="periodLen" min="2" max="10" value="5"></div></div>
+      <div style="margin-top:10px"><button class="btn ghost" id="saveCycle">Save &amp; check</button></div>
+      <label class="tiny" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="remindOn" style="width:auto;margin:0"> Show a reminder at the top when my period is close</label>
+      <label class="tiny" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="remindSound" style="width:auto;margin:0"> Play a soft chime once a day with the reminder</label>
+      <div style="margin-top:8px"><button class="btn ghost" id="remindPreview">🔔 Hear reminder sound</button></div><div class="tiny" id="remindSoundMsg" style="margin-top:6px"></div>
+      <div class="tiny" id="perHist" style="margin-top:8px"></div><button class="btn ghost" id="perClear" style="margin-top:6px;font-size:12px">Clear period history</button>
+      <div class="response" id="cycleResult">Add your date and I'll tell you what to expect. 🌷</div>
+      <div class="tiny" style="margin-top:8px">These are only estimates. Cycles can vary, so listen to your body.</div>
+    </section>
+    <section class="card span6">
+      <h2>Water tracker 💧</h2><div class="muted">Tap a glass each time you drink. It resets every day.</div>
+      <div class="glasses" id="glasses"></div>
+      <div class="response" id="waterText">Let's start sipping, one glass at a time. 🫧</div>
+      <div style="margin-top:10px"><button class="btn ghost" id="resetWater">Reset today</button></div>
+    </section>
+    <section class="card span12" id="yogaCard">
+      <h2>Gentle yoga for cramps 🧘</h2><div class="muted">Slow, soft stretches that may help your body relax. Pick a pose and go at your own pace.</div>
+      <div class="ytabs" id="yogaTabs"></div>
+      <div class="ybody"><div class="yemo" id="yEmo"></div><div><h3 id="yName"></h3><div class="muted" id="yBenefit"></div><ol id="ySteps"></ol></div></div>
+      <div class="ytimer"><div class="ytime" id="yTime">01:00</div><button class="btn" id="yBtn">Start timer</button><div class="tiny" id="yHint"></div></div>
+      <div class="tiny" style="margin-top:12px">Move slowly, never force a stretch, and stop if anything hurts. If your pain is severe or unusual, please talk to a doctor. This is general comfort guidance, not medical advice.</div>
+    </section>
+    <section class="card span12" id="foodCard"><h2>What to eat 🍲</h2><div class="muted">Warm home food and plenty of water. Tap a dish to see the recipe (serves 1 to 2; the ladoos last a few days).</div><div class="dishes"><details class="tile"><summary><b>🥬 Spinach dal (palak dal)</b><small>Iron and protein</small></summary><p class="tiny"><b>Ingredients:</b> ½ cup moong dal, 2 cups spinach, turmeric, salt, cumin, garlic, 1 tsp ghee</p><p class="tiny"><b>Method:</b> Pressure cook the dal with turmeric for 3 whistles. Fry cumin and garlic in ghee, cook the spinach for 3 minutes, add the dal and simmer for 5 minutes.</p></details><details class="tile"><summary><b>🍚 Moong dal khichdi</b><small>Light and easy on the tummy</small></summary><p class="tiny"><b>Ingredients:</b> ½ cup rice, ½ cup moong dal, 3 cups water, turmeric, cumin, ghee, salt</p><p class="tiny"><b>Method:</b> Rinse the rice and dal. Temper cumin in ghee, add everything and pressure cook for 3 to 4 whistles.</p></details><details class="tile"><summary><b>🥣 Ragi porridge</b><small>Calcium and iron</small></summary><p class="tiny"><b>Ingredients:</b> 3 tbsp ragi flour, 1 cup water, ½ cup milk, jaggery, cardamom</p><p class="tiny"><b>Method:</b> Mix the ragi into cold water and cook for 7 to 8 minutes, stirring. Add milk and cardamom, turn off the heat and stir in jaggery.</p></details><details class="tile"><summary><b>🍵 Ginger tea</b><small>Warm and soothing</small></summary><p class="tiny"><b>Ingredients:</b> 1½ cups water, 1 inch ginger, 4 tulsi leaves, honey or lemon</p><p class="tiny"><b>Method:</b> Boil the ginger and tulsi for 5 to 7 minutes, strain, let it cool a little, then add honey or lemon.</p></details><details class="tile"><summary><b>🍌 Banana peanut smoothie</b><small>Magnesium and quick energy</small></summary><p class="tiny"><b>Ingredients:</b> 1 banana, 1 cup milk or curd, 1 tbsp peanut butter, 1 tsp cocoa</p><p class="tiny"><b>Method:</b> Blend everything for 1 minute and drink right away.</p></details><details class="tile"><summary><b>🟤 Chana jaggery ladoo</b><small>An iron-rich snack</small></summary><p class="tiny"><b>Ingredients:</b> 1 cup roasted chana, ½ cup jaggery, 2 tbsp ghee, cardamom</p><p class="tiny"><b>Method:</b> Grind the chana to a powder. Mix in jaggery, ghee and cardamom, then roll into small balls.</p></details></div><div class="tiny" style="margin-top:12px">Go easy on extra salt, fried food and caffeine. If you have an allergy or health condition, ask a doctor. Food can help you feel better, but it is not a treatment.</div></section>
+    <section class="card span12" id="gratCard">
+      <h2>Gratitude jar 🫙</h2><div class="muted">Drop in one small good thing from today. On a heavy day, pull one out to remind yourself. Saved only on this device.</div>
+      <div class="gwrap"><div class="gjar"><div class="gemo">🫙</div><div class="gcount" id="gCount">0 notes</div></div>
+        <div class="gmain"><div class="grow"><input id="gInput" maxlength="140" placeholder="Today I'm grateful for..." aria-label="Gratitude note"><button class="btn" id="gAdd">Add to jar 🌸</button></div>
+          <div class="tiny" id="gStatus" style="margin-top:6px"></div>
+          <div class="gpicked" id="gPicked" style="display:none"></div>
+          <div style="margin-top:10px"><button class="btn ghost" id="gPick">Pick a random note 🎁</button></div>
+          <div class="message-list" id="gList"></div></div></div>
+    </section>
+    <section class="card span12" id="dumpCard" style="position:relative;overflow:hidden">
+      <h2>Brain dump 🎈</h2><div class="muted">Write down whatever is stuck in your head: worries, anger, random thoughts. Then let it float away. Nothing here is saved.</div>
+      <textarea id="dumpText" rows="6" maxlength="1500" placeholder="Type everything out here. No one will read it..." aria-label="Brain dump text" style="margin-top:12px"></textarea>
+      <div class="music-controls"><button class="btn" id="dumpGo">Let it go 🎈</button></div>
+      <div class="response" id="dumpMsg">Take a breath. Write it out, then watch it fly away. 🌬️</div>
+      <div class="dump-layer" id="dumpLayer" aria-hidden="true"></div>
+    </section>
+    <section class="card span12" id="pianoCard">
+      <h2>Play your piano 🎹</h2><div class="muted">Tap the keys and play anything you like. There are no rules.</div>
+      <div id="pHigh" class="pkeys"></div><div id="pLow" class="pkeys"></div>
+      <div class="tiny" style="margin-top:8px">On a computer, use A S D F G H J K and W E T Y U for the lower row.</div>
+    </section>
+    <section class="card span12" id="bubCard">
+      <h2>Calm bubble pop 🫧</h2><div class="muted">Tap the bubbles to pop them, slowly. Breathe in as they float, breathe out as you pop.</div>
+      <div class="ytabs"><button class="btn" id="bubToggle">▶ Start bubbles</button><button class="btn ghost" id="gameBtn">▶ 45-second challenge</button><span class="pill">Score: <b id="score">0</b></span><span class="pill">Best: <b id="best">0</b></span><span class="pill" id="gameTime">Free play</span></div><div class="response" id="gameMsg">Swipe or tap. ⭐ = 5 points, 💗 = a sweet message. Pop quickly for a combo!</div>
+      <div class="bubstage" id="bubStage" aria-label="Bubble pop play area"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><div class="tiny" id="bubCount">Popped: 0 🫧</div><label class="tiny" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="popSnd" checked style="width:auto;margin:0"> Soft pop sound</label></div>
+    </section>
+    <section class="card span12" id="logCard">
+      <h2>Symptom log 📝</h2><div class="muted">Note how today feels. Handy to show a doctor. Saved only on this device.</div>
+      <label class="tiny" for="pain">Pain: <b id="painVal">0</b> out of 10</label><input type="range" id="pain" min="0" max="10" value="0" style="padding:0">
+      <label class="tiny" for="flow">Flow</label><select id="flow"><option>None</option><option>Light</option><option>Medium</option><option>Heavy</option></select>
+      <label class="tiny" for="cramps">Cramps</label><select id="cramps"><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select>
+      <div style="margin-top:10px"><button class="btn" id="logSave">Save today</button> <span class="tiny" id="logMsg"></span></div>
+      <div class="tiny" id="logList" style="margin-top:10px;white-space:pre-line"></div>
+    </section>
+    <section class="card span12 sos" id="docCard">
+      <h2>When to see a doctor 🩺</h2>
+      <ul><li>You need to change your pad or tampon every 1 to 2 hours.</li><li>Bleeding lasts more than 7 days.</li><li>Pain is severe or stops your normal day.</li><li>You bleed between periods or after sex.</li><li>Your periods change, stop or are often late, or you could be pregnant.</li></ul>
+      <p><b>Fainting, or very heavy bleeding with dizziness? Get medical help now.</b></p><a class="btn" href="tel:112" style="text-decoration:none;display:inline-block">Call 112 (India emergency)</a>
+    </section>
+    <section class="card span12" id="backupCard">
+      <h2>Backup &amp; restore 💾</h2><div class="muted">Everything here is saved only on this device. Make a backup file so your notes, moods, cycle date and gratitude jar are safe if you change phones or clear your browser.</div>
+      <div class="tiny" id="bkLast" style="margin-top:8px"></div>
+      <div class="music-controls"><button class="btn" id="bkDownload">Download backup 💾</button><button class="btn ghost" id="bkShow">Show / copy backup text</button></div>
+      <textarea id="bkText" rows="3" placeholder="Backup text shows here. To restore, you can also paste a backup here." style="margin-top:12px" aria-label="Backup text"></textarea>
+      <div class="music-controls"><label class="btn ghost" for="bkFile" style="cursor:pointer;display:inline-block">Choose backup file 📂</label><input type="file" id="bkFile" accept=".json,application/json" style="display:none"><button class="btn ghost" id="bkRestoreText">Restore from text</button></div>
+      <div class="response" id="bkConfirm" style="display:none"><div id="bkConfirmMsg"></div><div style="margin-top:10px"><button class="btn" id="bkYes">Yes, restore</button> <button class="btn ghost" id="bkNo">Cancel</button></div></div>
+      <div class="status" id="bkStatus"></div>
+    </section>
+  <section class="card span12" id="kitCard"><h2 id="ktH"></h2><div class="muted" id="ktSub"></div><div id="ktList"></div><p class="status" id="ktMsg" role="status"></p><button class="btn ghost" id="ktReset"></button></section>
+<section class="card span12 tabhide" id="fbCard"><h2 id="fbH"></h2><div class="muted" id="fbSub"></div><textarea id="fbText" maxlength="600" style="margin-top:10px"></textarea><button class="btn" id="fbSend" style="margin-top:10px"></button><p class="status" id="fbMsg" role="status"></p></section>
+<section class="card span12 tabhide" id="donateCard" style="text-align:center">
+<h2 id="dnH"></h2><div class="muted" id="dnSub"></div>
+<div id="dnAmts" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"></div>
+<input id="dnAmt" type="number" min="1" step="1" inputmode="numeric" value="50" aria-label="Amount in rupees" style="max-width:180px;margin-top:10px;text-align:center">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn" id="dnPay"></button><button class="btn ghost" id="dnQrBtn"></button><button class="btn ghost" id="dnCopy"></button></div>
+<div id="dnQr" style="display:none;width:216px;margin:14px auto 0;padding:18px;background:#fff;border-radius:16px"></div>
+<p class="status" id="dnMsg" role="status"></p><p class="tiny" id="dnNote"></p>
+</section>
+</main>
+  <button class="btn" id="tFab">🧸 Talk to Teddy</button>
+  <nav class="tabbar" aria-label="Main tabs"><button data-tab="home">🏠<span>Home</span></button><button data-tab="track">📅<span>Tracker</span></button><button data-tab="relax">🌿<span>Relax</span></button><button data-tab="piano">🎹<span>Piano</span></button><button data-tab="teddy">🧸<span>Teddy</span></button><button data-tab="support">💗<span>Support</span></button></nav>
+  <footer class="footer">Made with care, just for you. ♡<br><span class="tiny">This page offers comfort ideas, not medical diagnosis or treatment.</span></footer>
+</div>
+<div class="modal" id="hugModal"><div class="modalbox hugbox"><div class="hugemoji">🧸</div><h3 id="hugTitle">A big hug for you</h3><p id="hugMsg"></p><button class="btn" id="hugClose">Thank you 💗</button></div></div>
+<div class="modal" id="settingsModal"><div class="modalbox">
+  <h3>Your comfort settings 🎀</h3><label for="nickname">What should we call you?</label><input id="nickname" value="Little princess" maxlength="32">
+  <p class="tiny">Your name is saved only in this browser on this device.</p>
+  <label for="pinNew">PIN lock (4 digits)</label><input id="pinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+  <div style="margin:8px 0"><button class="btn ghost" id="pinSet">Set / change PIN</button> <button class="btn ghost" id="pinOff">Remove PIN</button></div><p class="tiny" id="pinState">The PIN hides the screen. It does not encrypt your data.</p>
+  <button class="btn" id="saveSettings">Save settings</button> <button class="btn secondary" id="closeSettings">Close</button>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const sget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sset=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const jget=(k,d)=>{try{const v=JSON.parse(sget(k));return v&&Array.isArray(v)===Array.isArray(d)?v:d}catch(e){return d}};
+const nm=t=>{const n=sget('pcz_name');return n&&n!=='Little princess'?t.replace(/princess/g,()=>n):t};
+const notes=["You are allowed to slow down. Rest is not something you have to earn. 💗","One breath at a time, princess. You are doing enough. 🌷","You don't have to smile through discomfort. Be kind to yourself. 🧸","This moment will pass. Get cozy and let yourself rest. ☁️","You deserve the same care you so freely give to others. 💌","Tiny steps count. Today, taking care of you is the whole plan. 🎀"];
+let noteIndex=0;
+$('newNote').onclick=()=>{$('noteText').textContent='“'+nm(notes[(++noteIndex)%notes.length])+'”'};
+const replies={low:"It's okay to have a low day. Get comfy, take one gentle breath, and remember you don't have to handle everything at once. 💗",pain:"I'm sorry it's hurting. Try gentle warmth on your lower tummy, rest in a comfortable position, and don't force movement. If the pain is severe or unusual, please seek medical advice. 🩷",tired:"Rest is productive too, princess. Have a sip of water, loosen your shoulders, and give yourself permission to pause. 🌙",better:"A little better is still progress! Keep being gentle with yourself and enjoy this softer moment. 🌸"};
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('moodResponse').textContent=nm(replies[b.dataset.mood]);moodLog[dkey(new Date())]=b.dataset.mood;try{localStorage.setItem('pcz_moods',JSON.stringify(moodLog))}catch(e){}renderMoodHist()});
+const hugMsgs=["You are loved, and you are doing so well. Take your time. 💗","Sending you the softest, warmest hug. You don't have to be strong today. 🌷","Come here, let it all go for a minute. I'm right here with you. 🧸","You matter so much. Rest, breathe, and be kind to yourself today. 🎀"];
+function hugOpen(){const n=sget('pcz_name')||'Little princess';$('hugTitle').textContent='A big hug for you, '+n+'!';$('hugMsg').textContent=hugMsgs[Math.floor(Math.random()*hugMsgs.length)];$('hugModal').classList.add('show');for(let i=0;i<14;i++){const h=document.createElement('span');h.className='hfly';h.textContent=['💗','🩷','💕','🌸','✨'][i%5];h.style.left=(5+Math.random()*90)+'vw';h.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),4800)}}
+$('hugBtn').onclick=hugOpen;$('hugClose').onclick=()=>$('hugModal').classList.remove('show');$('hugModal').onclick=e=>{if(e.target===$('hugModal'))$('hugModal').classList.remove('show')};
+const stage=$('stage'),ringFg=$('ringFg'),RC=2*Math.PI*102,TOTAL=60;
+ringFg.style.strokeDasharray=RC;ringFg.style.strokeDashoffset=RC;
+let breathTimer=null,breathRunning=false,bt=0;
+function breathTick(){const m=bt%10;if(m<4){stage.classList.add('in');stage.classList.remove('out');$('phaseTxt').textContent='Breathe in';$('countTxt').textContent=m+1;$('breathText').textContent='Slowly, through your nose… 🌸'}else{stage.classList.add('out');stage.classList.remove('in');$('phaseTxt').textContent='Breathe out';$('countTxt').textContent=m-3;$('breathText').textContent='Softly, through your mouth… 🫧'}ringFg.style.strokeDashoffset=RC*(1-(bt+1)/TOTAL)}
+function breathReset(){clearInterval(breathTimer);breathRunning=false;stage.classList.remove('go','in','out')}
+$('breathBtn').onclick=()=>{if(breathRunning){breathReset();ringFg.style.strokeDashoffset=RC;$('phaseTxt').textContent='Ready?';$('countTxt').textContent='';$('breathBtn').textContent='Start 1-minute calm';$('breathText').textContent='Pause whenever you need.';return}
+breathRunning=true;bt=0;ringFg.style.transition='none';ringFg.style.strokeDashoffset=RC;void ringFg.getBoundingClientRect();ringFg.style.transition='';stage.classList.add('go');$('breathBtn').textContent='Stop exercise';breathTick();
+breathTimer=setInterval(()=>{bt++;if(bt>=TOTAL){breathReset();$('phaseTxt').textContent='Well done 💗';$('countTxt').textContent='';$('breathBtn').textContent='Start again';$('breathText').textContent='You made space for a calm moment. Take it easy.';return}breathTick()},1000)};
+let audioCtx=null,master=null,musicBus=null,noiseBuf=null,playing=false,curTrack='piano',trackObj=null,sleepT=null;
+const layers={};
+const TRACKS=[{id:'piano',n:'🎹 Soft piano',d:'Gentle piano arpeggios in a warm, slow loop.'},{id:'box',n:'🎼 Music box',d:'A tiny lullaby-style tune, like a sleepy music box.'},{id:'pad',n:'🌙 Dreamy pad',d:'Slow, floating chords with soft bell notes.'},{id:'chimes',n:'🔔 Calm chimes',d:'Soft chimes drifting by, one at a time.'}];
+const LAYERS=[{id:'rain',n:'🌧 Rain'},{id:'ocean',n:'🌊 Ocean'},{id:'wind',n:'🍃 Wind'},{id:'fire',n:'🔥 Fireplace'}];
+const midi=m=>440*Math.pow(2,(m-69)/12);
+function setupAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('musicStatus').textContent='Audio is not supported in this browser.';return false}
+if(!audioCtx){audioCtx=new AC();const comp=audioCtx.createDynamicsCompressor();master=audioCtx.createGain();master.gain.value=Number($('volume').value)/100*1.8;master.connect(comp);comp.connect(audioCtx.destination);
+musicBus=audioCtx.createGain();const dry=audioCtx.createGain();dry.gain.value=.8;musicBus.connect(dry);dry.connect(master);
+const conv=audioCtx.createConvolver(),len=Math.floor(audioCtx.sampleRate*2.8),ir=audioCtx.createBuffer(2,len,audioCtx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5)}conv.buffer=ir;const wet=audioCtx.createGain();wet.gain.value=.45;musicBus.connect(conv);conv.connect(wet);wet.connect(master)}
+if(audioCtx.state==='suspended')audioCtx.resume();return true}
+function applyVolume(){if(master)master.gain.setTargetAtTime(Number($('volume').value)/100*1.8,audioCtx.currentTime,.05)}
+function noise(){if(!noiseBuf){const n=audioCtx.sampleRate*3;noiseBuf=audioCtx.createBuffer(1,n,audioCtx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}return noiseBuf}
+function mkNoise(){const s=audioCtx.createBufferSource();s.buffer=noise();s.loop=true;return s}
+function tone(dest,m,t,dur,vol,parts){parts=parts||[[1,1],[2,.3],[3,.1]];const g=audioCtx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(dest);parts.forEach(p=>{const o=audioCtx.createOscillator();o.type='sine';o.frequency.value=midi(m)*p[0];const pg=audioCtx.createGain();pg.gain.value=p[1];o.connect(pg);pg.connect(g);o.start(t);o.stop(t+dur+.05)})}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function startTrack(id){const tg=audioCtx.createGain();tg.gain.value=1;tg.connect(musicBus);const timers=[];let step=0;
+if(id==='piano'){const CH=[[60,64,67],[57,60,64],[57,60,65],[59,62,67]],BS=[48,45,41,43],ML=[[72,76,79,74],[72,76,81,79],[72,77,81,79],[74,79,83,76]],ARP=[0,1,2,1,2,1,2,1];
+const f=()=>{const t=audioCtx.currentTime+.05,c=Math.floor(step/8)%4,p=step%8;if(p===0)tone(tg,BS[c],t,4,.15,[[1,1],[2,.2]]);tone(tg,CH[c][ARP[p]],t,2.2,.11);if(p%4===2&&Math.random()<.75)tone(tg,pick(ML[c]),t+.4,2.6,.09);step++};f();timers.push(setInterval(f,800))}
+else if(id==='box'){const M=[76,79,81,79,76,74,72,74,76,79,76,74,72,null,null,null],BS=[48,45,41,43];
+const f=()=>{const t=audioCtx.currentTime+.05,p=step%16;if(M[p]!==null)tone(tg,M[p],t,1.6,.12,[[1,1],[3,.18],[5.4,.06]]);if(p%4===0)tone(tg,BS[p/4],t,2.4,.08,[[1,1],[2,.15]]);step++};f();timers.push(setInterval(f,520))}
+else if(id==='pad'){const CH=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]],BELL=[72,76,79,81,84];
+const chord=()=>{const t=audioCtx.currentTime+.05,notes=CH[step%4];step++;const lp=audioCtx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;const env=audioCtx.createGain();env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(.05,t+3);env.gain.linearRampToValueAtTime(.05,t+6);env.gain.linearRampToValueAtTime(.0001,t+9.5);lp.connect(env);env.connect(tg);notes.forEach(m=>{[-7,7].forEach(dt=>{const o=audioCtx.createOscillator();o.type='triangle';o.frequency.value=midi(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+9.6)})})};
+chord();timers.push(setInterval(chord,8000));timers.push(setInterval(()=>{if(Math.random()<.6)tone(tg,pick(BELL),audioCtx.currentTime+.05,3.5,.06,[[1,1],[2.01,.2]])},3000))}
+else{const N=[72,74,76,79,81,84,86];let tm;const f=()=>{tone(tg,pick(N),audioCtx.currentTime+.05,4,.09,[[1,1],[2.01,.25],[3.9,.06]]);tm=setTimeout(f,1800+Math.random()*1800);timers[0]=tm};f();timers.push(0)}
+return{tg,stop(){timers.forEach(x=>{clearInterval(x);clearTimeout(x)});const now=audioCtx.currentTime;tg.gain.cancelScheduledValues(now);tg.gain.setTargetAtTime(0,now,.25);setTimeout(()=>{try{tg.disconnect()}catch(e){}},1800)}}}
+function buildLayer(id){const g=audioCtx.createGain();g.gain.value=.0001;g.connect(master);const nodes=[];let tm=null,alive=true;
+if(id==='rain'){const s=mkNoise(),hp=audioCtx.createBiquadFilter(),lp=audioCtx.createBiquadFilter(),w=audioCtx.createGain();hp.type='highpass';hp.frequency.value=500;lp.type='lowpass';lp.frequency.value=6500;w.gain.value=.09;s.connect(hp);hp.connect(lp);lp.connect(w);w.connect(g);s.start();nodes.push(s)}
+else if(id==='ocean'){const s=mkNoise(),lp=audioCtx.createBiquadFilter(),w=audioCtx.createGain(),o=audioCtx.createOscillator(),og=audioCtx.createGain();lp.type='lowpass';lp.frequency.value=500;w.gain.value=.1;o.frequency.value=.09;og.gain.value=.08;s.connect(lp);lp.connect(w);w.connect(g);o.connect(og);og.connect(w.gain);s.start();o.start();nodes.push(s,o)}
+else if(id==='wind'){const s=mkNoise(),bp=audioCtx.createBiquadFilter(),w=audioCtx.createGain(),o=audioCtx.createOscillator(),og=audioCtx.createGain(),o2=audioCtx.createOscillator(),og2=audioCtx.createGain();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.7;w.gain.value=.07;o.frequency.value=.06;og.gain.value=.05;o2.frequency.value=.11;og2.gain.value=250;s.connect(bp);bp.connect(w);w.connect(g);o.connect(og);og.connect(w.gain);o2.connect(og2);og2.connect(bp.frequency);s.start();o.start();o2.start();nodes.push(s,o,o2)}
+else{const s=mkNoise(),lp=audioCtx.createBiquadFilter(),w=audioCtx.createGain();lp.type='lowpass';lp.frequency.value=250;w.gain.value=.12;s.connect(lp);lp.connect(w);w.connect(g);s.start();nodes.push(s);
+const pop=()=>{if(!alive)return;const t=audioCtx.currentTime,p=mkNoise(),hp=audioCtx.createBiquadFilter(),pg=audioCtx.createGain();p.loop=false;hp.type='highpass';hp.frequency.value=1800;pg.gain.setValueAtTime(.0001,t);pg.gain.linearRampToValueAtTime(.04+Math.random()*.08,t+.004);pg.gain.exponentialRampToValueAtTime(.0001,t+.05+Math.random()*.05);p.connect(hp);hp.connect(pg);pg.connect(g);p.start(t,Math.random()*2,.12);tm=setTimeout(pop,80+Math.random()*620)};pop()}
+g.gain.setTargetAtTime(1,audioCtx.currentTime,.5);
+return{stop(){alive=false;clearTimeout(tm);const now=audioCtx.currentTime;g.gain.cancelScheduledValues(now);g.gain.setTargetAtTime(0,now,.25);setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}});try{g.disconnect()}catch(e){}},1800)}}}
+function setStatus(){const t=TRACKS.find(x=>x.id===curTrack);const on=LAYERS.filter(l=>layers[l.id]).map(l=>l.n.slice(3).toLowerCase());let m=playing?t.n.slice(3)+' is playing. '+t.d:'Tap play to start. Your phone/browser may need a tap before sound can begin.';if(on.length)m+=' Mixed with '+on.join(', ')+'.';$('musicStatus').textContent=m}
+TRACKS.forEach(t=>{const b=document.createElement('button');b.className='trk'+(t.id===curTrack?' active':'');b.textContent=t.n;b.dataset.id=t.id;b.onclick=()=>{curTrack=t.id;document.querySelectorAll('.trk').forEach(x=>x.classList.toggle('active',x===b));if(playing&&setupAudio()){if(trackObj)trackObj.stop();trackObj=startTrack(curTrack)}setStatus()};$('trackTabs').appendChild(b)});
+LAYERS.forEach(l=>{const b=document.createElement('button');b.className='btn secondary';b.id='layer_'+l.id;b.textContent=l.n+': Off';b.onclick=()=>{if(!setupAudio())return;if(layers[l.id]){layers[l.id].stop();layers[l.id]=null;b.classList.remove('on');b.textContent=l.n+': Off'}else{layers[l.id]=buildLayer(l.id);b.classList.add('on');b.textContent=l.n+': On'}setStatus()};$('layerBtns').appendChild(b)});
+function armSleep(){clearTimeout(sleepT);const mins=Number($('sleepSel').value);if(!mins||!audioCtx)return;sleepT=setTimeout(()=>{master.gain.setTargetAtTime(0,audioCtx.currentTime,1);setTimeout(()=>{stopAll();applyVolume();$('musicStatus').textContent='Sleep timer finished. Sweet dreams 🌙'},3500)},mins*60000)}
+function stopAll(){clearTimeout(sleepT);if(trackObj){trackObj.stop();trackObj=null}playing=false;$('musicBtn').textContent='▶ Play music';LAYERS.forEach(l=>{if(layers[l.id]){layers[l.id].stop();layers[l.id]=null}$('layer_'+l.id).classList.remove('on');$('layer_'+l.id).textContent=l.n+': Off'});setStatus()}
+$('musicBtn').onclick=()=>{if(!setupAudio())return;if(!playing){playing=true;applyVolume();trackObj=startTrack(curTrack);$('musicBtn').textContent='Ⅱ Pause music';armSleep()}else{playing=false;if(trackObj){trackObj.stop();trackObj=null}$('musicBtn').textContent='▶ Play music'}setStatus()};
+$('sleepSel').onchange=()=>{if(!setupAudio())return;armSleep();$('musicStatus').textContent=Number($('sleepSel').value)?'Sleep timer set. Music will fade out by itself. 🌙':'Sleep timer is off.'};
+$('volume').oninput=applyVolume;
+$('settingsBtn').onclick=()=>{$('settingsModal').classList.add('show');$('nickname').value=sget('pcz_name')||'Little princess';};
+$('closeSettings').onclick=()=>$('settingsModal').classList.remove('show');
+$('saveSettings').onclick=()=>{const n=$('nickname').value.trim()||'Little princess';sset('pcz_name',n);$('heroName').textContent=n;drawWater();$('settingsModal').classList.remove('show')};
+$('heroName').textContent=sget('pcz_name')||'Little princess';
+const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+function showCycle(){const v=$('lastDate').value;if(!v){$('cycleResult').textContent="Add your date and I'll tell you what to expect. 🌷";return}
+const cl=Math.min(45,Math.max(21,+$('cycleLen').value||28)),pl=Math.min(10,Math.max(2,+$('periodLen').value||5));
+const start=new Date(v+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);
+const day=Math.floor((today-start)/864e5);if(day<0){$('cycleResult').textContent='That date is in the future. Please check it again. 🌸';return}
+const cd=day,next=new Date(start.getTime()+cl*864e5),left=Math.round((next-today)/864e5);
+if(left<=0){$('cycleResult').textContent=(left?'Your period was expected around '+fmt(next)+' and may be late.':'Your period is expected today.')+' If it has started, enter the new start date. If it is very late or you could be pregnant, take a test or see a doctor.';return}
+let phase=cd<pl?'Period days 🩸. Be extra gentle and cozy today.':cd<cl-14?'Fresh-start days 🌱. Energy often rises slowly.':cd<cl-10?'Mid-cycle days ✨.':'Pre-period days 🌙. Feeling moody or tired is common. Rest well.';
+$('cycleResult').innerHTML='Cycle day <b>'+(cd+1)+'</b>. '+phase+'<br>Next period expected around <b>'+fmt(next)+'</b> ('+(left===1?'tomorrow':left+' days to go')+').'}
+$('saveCycle').onclick=()=>{try{localStorage.setItem('pcz_cycle',JSON.stringify({d:$('lastDate').value,c:$('cycleLen').value,p:$('periodLen').value}))}catch(e){}showCycle();renderReminder()};
+try{const c=JSON.parse(localStorage.getItem('pcz_cycle')||'null');if(c){$('lastDate').value=c.d||'';$('cycleLen').value=c.c||28;$('periodLen').value=c.p||5}}catch(e){}
+showCycle();
+let todayKey=dkey(new Date());let water=0;
+try{const w=JSON.parse(localStorage.getItem('pcz_water')||'null');if(w&&w.k===todayKey)water=w.n}catch(e){}
+function newDay(){const k=dkey(new Date());if(k!==todayKey){todayKey=k;water=0}}
+function drawWater(){newDay();$('glasses').innerHTML='';for(let i=1;i<=8;i++){const b=document.createElement('button');b.className='glass'+(i<=water?' on':'');b.textContent='🥛';b.setAttribute('aria-label','Glass '+i);b.onclick=()=>{newDay();water=(water===i)?i-1:i;try{localStorage.setItem('pcz_water',JSON.stringify({k:todayKey,n:water}))}catch(e){}drawWater()};$('glasses').appendChild(b)}
+$('waterText').textContent=nm(water===0?"Let's start sipping, one glass at a time. 🫧":water<8?water+' of 8 glasses done. Keep going, princess! 💧':'All 8 glasses done! So proud of you 💗')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawWater()});
+$('resetWater').onclick=()=>{newDay();water=0;try{localStorage.setItem('pcz_water',JSON.stringify({k:todayKey,n:0}))}catch(e){}drawWater()};
+drawWater();
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const MOODS={low:['🥺','low'],pain:['😭','in pain'],tired:['😴','tired'],better:['😊','better']};
+let moodLog={};try{moodLog=JSON.parse(localStorage.getItem('pcz_moods')||'{}')||{}}catch(e){}
+function renderMoodHist(){const box=$('moodHist');box.innerHTML='';const cnt={};for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const m=moodLog[dkey(d)];const c=document.createElement('div');c.className='hday'+(i===0?' today':'');c.innerHTML='<small>'+d.toLocaleDateString(undefined,{weekday:'short'})+'</small><span>'+(m&&MOODS[m]?MOODS[m][0]:'·')+'</span>';box.appendChild(c);if(m&&MOODS[m])cnt[m]=(cnt[m]||0)+1}
+const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];$('moodSummary').textContent=top?'This week you felt '+MOODS[top[0]][1]+' the most ('+top[1]+' day'+(top[1]>1?'s':'')+'). '+MOODS[top[0]][0]:'No moods saved yet. Tap a mood above and it will show up here. 🌷'}
+$('clearMoods').onclick=()=>{$('clearMoods').style.display='none';$('clearConfirm').style.display='inline'};
+$('clearNo').onclick=()=>{$('clearConfirm').style.display='none';$('clearMoods').style.display=''};
+$('clearYes').onclick=()=>{moodLog={};try{localStorage.removeItem('pcz_moods')}catch(e){}document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));$('moodResponse').textContent='Your mood history has been cleared. 🌸';renderMoodHist();$('clearConfirm').style.display='none';$('clearMoods').style.display=''};
+(function(){const t=moodLog[dkey(new Date())];if(t){const el=document.querySelector('.mood[data-mood="'+t+'"]');if(el)el.classList.add('active')}})();
+renderMoodHist();
+
+const THEMES={pink:'#fff0f5',lavender:'#f3ecff',peach:'#fff2e8',night:'#221626'};
+function applyTheme(t,save){if(!THEMES[t])t='pink';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',THEMES[t]);document.querySelectorAll('.sw').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(save){try{localStorage.setItem('pcz_theme',t)}catch(e){}}}
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t,true));
+(function(){let t='pink';try{t=localStorage.getItem('pcz_theme')||'pink'}catch(e){}applyTheme(t,false)})();
+
+const POSES=[
+{e:'🧸',n:"Child's pose",s:'Balasana',b:'Softly stretches your lower back and hips, and helps your body feel calm.',steps:['Kneel on a mat or blanket and sit back on your heels.','Keep your knees wide apart, or together if that feels better.','Slowly fold forward and rest your forehead on the floor or a pillow.','Stretch your arms forward or keep them by your sides.','Breathe slowly and let your back relax.'],sec:60,hint:'Hold for about 1 minute.'},
+{e:'🐈',n:'Cat-cow',s:'Marjaryasana-Bitilasana',b:'Gently moves your spine and eases tightness in the back.',steps:['Come on to your hands and knees, wrists under shoulders and knees under hips.','Breathe in, let your belly sink and lift your chest a little (cow).','Breathe out, round your back and tuck your chin (cat).','Move slowly with your breath and keep the movement small and comfortable.'],sec:60,hint:'Flow gently for about 1 minute.'},
+{e:'🦋',n:'Reclined butterfly',s:'Supta Baddha Konasana',b:'Opens the hips softly and lets your tummy and thighs relax.',steps:['Lie on your back and bring the soles of your feet together.','Let your knees fall open to the sides. Put pillows under them if it pulls.','Rest your hands on your tummy.','Close your eyes and breathe slowly.'],sec:90,hint:'Hold for 1 to 2 minutes.'},
+{e:'🤗',n:'Knees to chest',s:'Apanasana',b:'A gentle hug for your lower belly and lower back.',steps:['Lie on your back.','Bring both knees toward your chest and hold them with your hands.','Rock very slowly from side to side if it feels nice.','Breathe out slowly and relax your shoulders.'],sec:45,hint:'Hold for 30 to 60 seconds.'},
+{e:'🌀',n:'Supine twist',s:'Supta Matsyendrasana',b:'A soft twist that can release tension in your back.',steps:['Lie on your back and hug your knees in.','Let both knees drop gently to one side.','Stretch your arms out wide and look the other way if comfortable.','Breathe slowly, then come back to the middle and repeat on the other side.'],sec:60,hint:'About 30 seconds on each side.'}];
+let yi=0,yTimer=null,yLeft=0;
+const fmt2=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function yStop(){clearInterval(yTimer);yTimer=null}
+function showPose(i){yStop();yi=i;const p=POSES[i];document.querySelectorAll('.ytab').forEach((t,k)=>{t.classList.toggle('active',k===i);t.setAttribute('aria-pressed',k===i)});$('yEmo').textContent=p.e;$('yName').textContent=p.n+' ('+p.s+')';$('yBenefit').textContent=p.b;$('ySteps').innerHTML='';p.steps.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('ySteps').appendChild(li)});yLeft=p.sec;$('yTime').textContent=fmt2(yLeft);$('yBtn').textContent='Start timer';$('yHint').textContent=p.hint}
+POSES.forEach((p,i)=>{const b=document.createElement('button');b.className='ytab';b.textContent=p.e+' '+p.n;b.onclick=()=>showPose(i);$('yogaTabs').appendChild(b)});
+$('yBtn').onclick=()=>{if(yTimer){yStop();$('yBtn').textContent='Resume';return}
+if(yLeft<=0)yLeft=POSES[yi].sec;$('yBtn').textContent='Pause';$('yHint').textContent='Breathe slowly. You are doing great. 💗';
+yTimer=setInterval(()=>{yLeft--;$('yTime').textContent=fmt2(Math.max(0,yLeft));if(yLeft<=0){yStop();yLeft=0;$('yBtn').textContent='Start again';$('yHint').textContent='Well done 💗 Come out of the pose slowly and take a few easy breaths.'}},1000)};
+showPose(0);
+
+let gItems=[];try{const g=JSON.parse(localStorage.getItem('pcz_grat')||'[]');if(Array.isArray(g))gItems=g.filter(x=>x&&typeof x.t==='string')}catch(e){}
+function gSave(){try{localStorage.setItem('pcz_grat',JSON.stringify(gItems))}catch(e){}}
+function gRender(){$('gCount').textContent=gItems.length+(gItems.length===1?' note':' notes');const box=$('gList');box.innerHTML='';
+gItems.slice(-8).reverse().forEach(it=>{const c=document.createElement('span');c.className='message-chip';const t=document.createElement('span');t.textContent=it.t;const x=document.createElement('button');x.className='gx';x.textContent='×';x.setAttribute('aria-label','Remove this note');x.onclick=()=>{gItems=gItems.filter(z=>z!==it);gSave();$('gPicked').style.display='none';gRender()};c.appendChild(t);c.appendChild(x);box.appendChild(c)});
+if(gItems.length>8){const m=document.createElement('span');m.className='tiny';m.textContent='...and '+(gItems.length-8)+' more in your jar';box.appendChild(m)}}
+function gAddNote(){const v=$('gInput').value.trim();if(!v){$('gStatus').textContent='Write one small good thing first 🌷';return}gItems.push({t:v,d:dkey(new Date())});gSave();$('gInput').value='';$('gStatus').textContent='Added to your jar 💗';$('gPicked').style.display='none';gRender()}
+$('gAdd').onclick=gAddNote;$('gInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();gAddNote()}};
+$('gPick').onclick=()=>{const box=$('gPicked');box.style.display='block';if(!gItems.length){box.textContent='Your jar is empty for now. Add your first note above. 🌷';return}
+const it=gItems[Math.floor(Math.random()*gItems.length)];let d='';const dt=new Date((it.d||'')+'T00:00:00');if(!isNaN(dt))d=' (from '+dt.toLocaleDateString(undefined,{day:'numeric',month:'short'})+')';box.textContent='“'+it.t+'”'+d+' 💗'};
+gRender();
+
+let chimePending=false,chimeBound=false;
+function renderReminder(){const box=$('remindBox');box.style.display='none';let off=false,dis='';try{off=localStorage.getItem('pcz_remind_off')==='1';dis=localStorage.getItem('pcz_remind_hide')||''}catch(e){}
+if(off||dis===dkey(new Date()))return;const v=$('lastDate').value;if(!v)return;
+const cl=Math.min(45,Math.max(21,+$('cycleLen').value||28)),pl=Math.min(10,Math.max(2,+$('periodLen').value||5));
+const start=new Date(v+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);const day=Math.floor((today-start)/864e5);if(isNaN(day)||day<0)return;
+const cd=day,next=new Date(start.getTime()+cl*864e5),left=Math.round((next-today)/864e5);let ic='🌸',msg='',soon=false;
+if(left<=0){soon=true;msg=left?'<b>Your period may be late.</b> If it has started, update the date below.':'<b>Your period is expected today.</b>'}
+else if(cd<pl){ic='🩷';soon=true;msg='<b>Your period is likely on now (day '+(cd+1)+').</b> Keep your heating pad, water and something cozy close, and take it easy today.'}
+else if(left<=3){ic='🩸';soon=true;msg='<b>Your period may start '+(left===1?'tomorrow':'in '+left+' days')+' (around '+fmt(next)+').</b> Keep pads, a heating pad and a warm drink ready.'}
+else if(left<=(+sget('pcz_ahead')||7)){msg='<b>Your period is expected in about '+left+' days (around '+fmt(next)+').</b> A good time to rest well and stay hydrated.'}
+else return;
+$('remindIc').textContent=ic;$('remindText').innerHTML=msg+'<div class="tiny" style="margin-top:4px">This is only an estimate. Update your last period date if it has changed.</div>';box.classList.toggle('soon',soon);box.style.display='';maybeChime()}
+$('remindX').onclick=()=>{chimePending=false;try{localStorage.setItem('pcz_remind_hide',dkey(new Date()))}catch(e){}$('remindBox').style.display='none'};
+(function(){let off=false;try{off=localStorage.getItem('pcz_remind_off')==='1'}catch(e){}$('remindOn').checked=!off})();
+$('remindOn').onchange=()=>{try{if($('remindOn').checked){localStorage.removeItem('pcz_remind_off');localStorage.removeItem('pcz_remind_hide')}else localStorage.setItem('pcz_remind_off','1')}catch(e){}renderReminder()};
+renderReminder();
+
+const BK_APP='a-little-space-for-you';let bkPending=null;
+function bkLastLabel(){let d='';try{d=localStorage.getItem('pcz_lastbackup')||''}catch(e){}const dt=new Date(d+'T00:00:00');$('bkLast').textContent=(d&&!isNaN(dt))?'Last backup: '+dt.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'You have not made a backup yet.'}
+function bkCollect(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^pcz_[a-z_]+$/.test(k)&&k!=='pcz_lastbackup'&&k!=='pcz_pin')data[k]=localStorage.getItem(k)}}catch(e){}return{app:BK_APP,version:1,exported:new Date().toISOString(),data}}
+function bkMarkDone(){try{localStorage.setItem('pcz_lastbackup',dkey(new Date()))}catch(e){}bkLastLabel()}
+$('bkDownload').onclick=()=>{const p=bkCollect();if(!Object.keys(p.data).length){$('bkStatus').textContent='There is nothing to back up yet. Add a mood, note or cycle date first. 🌷';return}
+try{const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='a-little-space-backup-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);bkMarkDone();$('bkStatus').textContent='Backup file downloaded. Keep it somewhere safe, like your Drive or WhatsApp saved messages. 💗'}catch(e){$('bkStatus').textContent='Download did not work here. Use "Show / copy backup text" instead and save the text somewhere safe.'}};
+$('bkShow').onclick=()=>{const p=bkCollect();if(!Object.keys(p.data).length){$('bkStatus').textContent='There is nothing to back up yet. Add a mood, note or cycle date first. 🌷';return}
+const t=$('bkText');t.value=JSON.stringify(p);t.focus();t.select();bkMarkDone();let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText;if(ok)navigator.clipboard.writeText(t.value).then(()=>{$('bkStatus').textContent='Backup text copied. Paste it into a note or chat to keep it safe. 💗'},()=>{$('bkStatus').textContent='Backup text is selected above. Copy it and keep it somewhere safe. 💗'})}catch(e){ok=false}
+if(!ok)$('bkStatus').textContent='Backup text is selected above. Copy it and keep it somewhere safe. 💗'};
+function bkParse(text){let o;try{o=JSON.parse(text)}catch(e){return null}if(!o||o.app!==BK_APP||!o.data||typeof o.data!=='object')return null;const d={};Object.keys(o.data).forEach(k=>{const v=o.data[k];if(/^pcz_[a-z_]+$/.test(k)&&typeof v==='string'&&v.length<2000000)d[k]=v});return Object.keys(d).length?{d,at:o.exported}:null}
+function bkAsk(text){const r=bkParse(text);if(!r){bkPending=null;$('bkConfirm').style.display='none';$('bkStatus').textContent='That does not look like a backup from this website. Please check the file or text. 🌷';return}
+bkPending=r;let when='';const dt=new Date(r.at);if(r.at&&!isNaN(dt))when=' made on '+dt.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+$('bkConfirmMsg').textContent='Found a backup'+when+' with '+Object.keys(r.d).length+' saved items. Restoring will replace what is currently saved on this device.';$('bkConfirm').style.display='block';$('bkStatus').textContent=''}
+$('bkRestoreText').onclick=()=>{const v=$('bkText').value.trim();if(!v){$('bkStatus').textContent='Paste your backup text in the box first. 🌷';return}bkAsk(v)};
+$('bkFile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(f.size>5e6){$('bkStatus').textContent='That file is too big to be a backup.';return}const fr=new FileReader();fr.onload=()=>bkAsk(String(fr.result));fr.onerror=()=>{$('bkStatus').textContent='Could not read that file.'};fr.readAsText(f)};
+$('bkNo').onclick=()=>{bkPending=null;$('bkConfirm').style.display='none';$('bkStatus').textContent='Okay, nothing was changed.'};
+$('bkYes').onclick=()=>{if(!bkPending)return;try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^pcz_/.test(k)&&k!=='pcz_pin')old.push(k)}old.forEach(k=>localStorage.removeItem(k));Object.keys(bkPending.d).filter(k=>k!=='pcz_pin').forEach(k=>localStorage.setItem(k,bkPending.d[k]));$('bkConfirm').style.display='none';$('bkStatus').textContent='Restored! Refreshing your page... 💗';setTimeout(()=>location.reload(),900)}catch(e){$('bkStatus').textContent='Could not restore on this browser.'}};
+bkLastLabel();
+
+function remindChime(){if(!setupAudio())return false;applyVolume();const t=audioCtx.currentTime+.05;[79,84,88].forEach((m,i)=>tone(musicBus,m,t+i*.32,2.4,.16,[[1,1],[2.01,.25],[3.9,.06]]));return true}
+function fireChime(){if(!chimePending||$('remindBox').style.display==='none')return;chimePending=false;if(remindChime()){try{localStorage.setItem('pcz_remind_played',dkey(new Date()))}catch(e){}}}
+function maybeChime(){let off=false,played='';try{off=localStorage.getItem('pcz_remind_sound_off')==='1';played=localStorage.getItem('pcz_remind_played')||''}catch(e){}if(off||played===dkey(new Date()))return;chimePending=true;
+if(!chimeBound){chimeBound=true;['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,fireChime))}
+if(navigator.userActivation&&navigator.userActivation.isActive)fireChime()}
+(function(){let off=false;try{off=localStorage.getItem('pcz_remind_sound_off')==='1'}catch(e){}$('remindSound').checked=!off})();
+$('remindSound').onchange=()=>{try{if($('remindSound').checked)localStorage.removeItem('pcz_remind_sound_off');else localStorage.setItem('pcz_remind_sound_off','1')}catch(e){}if(!$('remindSound').checked)chimePending=false};
+$('remindPreview').onclick=()=>{$('remindSoundMsg').textContent=remindChime()?'Playing your reminder sound 🔔 If you cannot hear it, check your phone volume and silent mode.':'Sound is not supported in this browser.'};
+
+$('dumpGo').onclick=()=>{const v=$('dumpText').value.trim();if(!v){$('dumpMsg').textContent='Write something first, even just one word. 🌷';return}
+const layer=$('dumpLayer'),n=document.createElement('div');n.className='dumpfly';n.textContent=v.length>140?v.slice(0,140)+'…':v;layer.appendChild(n);setTimeout(()=>n.remove(),5600);
+for(let i=0;i<8;i++){const b=document.createElement('span');b.className='dumpb';b.textContent=['🎈','💗','🎈','🩷'][i%4];b.style.left=(8+Math.random()*84)+'%';b.style.animationDelay=(Math.random()*.8)+'s';b.style.setProperty('--d',(3.2+Math.random()*1.4)+'s');layer.appendChild(b);setTimeout(()=>b.remove(),5600)}
+$('dumpText').value='';$('dumpMsg').textContent='It is out of your head now. Take one slow breath. 💗'};
+
+const bubStage=$('bubStage');let bubTimer=null,popped=0,bubVisible=true,bubRun=false;
+function popSound(){if(!$('popSnd').checked||!setupAudio())return;const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=500+Math.random()*350;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.35,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(master);o.start(t);o.stop(t+.16)}
+function popBubble(b){if(!bubRun||b.dataset.p)return;b.dataset.p='1';b.style.animationPlayState='paused';const inner=b.querySelector('.bubi');inner.classList.add('pop');
+const r=b.getBoundingClientRect(),sr=bubStage.getBoundingClientRect(),cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height/2;
+for(let i=0;i<7;i++){const p=document.createElement('span'),a=Math.PI*2*i/7,d=26+Math.random()*18;p.className='part';p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');bubStage.appendChild(p);setTimeout(()=>p.remove(),700)}
+setTimeout(()=>b.remove(),280);gameHit(b.dataset.k);popped++;$('bubCount').textContent='Popped: '+popped+' 🫧';popSound()}
+function spawnBubble(seed){if(bubStage.querySelectorAll('.bub').length>=14)return;const size=36+Math.random()*44,w=bubStage.clientWidth||300,h=bubStage.clientHeight||260,dur=9+Math.random()*6;
+const b=document.createElement('div'),m=document.createElement('div'),i=document.createElement('div');b.className='bub';b.style.width=b.style.height=size+'px';b.style.left=(Math.random()*Math.max(10,w-size-30)+15)+'px';b.style.animationDuration=dur+'s';b.style.setProperty('--h',h+'px');if(seed)b.style.animationDelay=(-Math.random()*dur*.75)+'s';
+m.className='bubm';m.style.animationDuration=(3+Math.random()*3)+'s';i.className='bubi b'+(1+Math.floor(Math.random()*4));m.appendChild(i);b.appendChild(m);
+const x=Math.random();if(x<.18){b.dataset.k=x<.09?'star':'heart';i.textContent=x<.09?'⭐':'💗';i.className+=' special'}
+b.addEventListener('animationend',e=>{if(e.target===b)b.remove()});b.addEventListener('pointerdown',e=>{e.preventDefault();popBubble(b)});bubStage.appendChild(b)}
+function bubSync(){const run=bubRun&&bubVisible&&!document.hidden;if(run&&!bubTimer)bubTimer=setInterval(()=>spawnBubble(false),700);if(!run&&bubTimer){clearInterval(bubTimer);bubTimer=null}}
+let score=0,combo=0,lastPop=0,left=0,game=null;
+$('best').textContent=sget('pcz_bubble_best')||0;
+function gameHit(k){const now=Date.now();combo=now-lastPop<1200?combo+1:1;lastPop=now;
+score+=(k==='star'?5:1)+(combo>=3?1:0);$('score').textContent=score;
+if(k==='heart')$('gameMsg').textContent=nm(notes[Math.floor(Math.random()*notes.length)]);else if(combo>=3)$('gameMsg').textContent='Combo x'+combo+' ✨'}
+function gameEnd(){clearInterval(game);game=null;bubSet(false);const best=Math.max(score,+sget('pcz_bubble_best')||0);sset('pcz_bubble_best',String(best));$('best').textContent=best;$('gameTime').textContent='Free play';$('gameBtn').textContent='▶ Play again';$('gameMsg').textContent='Time up! You scored '+score+' 💗'}
+$('gameBtn').onclick=()=>{clearInterval(game);score=combo=0;left=45;$('score').textContent=0;$('gameTime').textContent='45s';$('gameBtn').textContent='↻ Restart';$('gameMsg').textContent='Go! 🫧';bubSet(true);game=setInterval(()=>{if(document.hidden||!bubRun)return;$('gameTime').textContent=--left+'s';if(left<=0)gameEnd()},1000)};
+bubStage.addEventListener('pointerdown',e=>{if(bubStage.hasPointerCapture&&e.target.releasePointerCapture)e.target.releasePointerCapture(e.pointerId)},true);
+bubStage.addEventListener('pointermove',e=>{if(!e.buttons)return;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('.bub');if(b)popBubble(b)});
+function bubSet(on){bubRun=on;bubStage.classList.toggle('paused',!on);$('bubToggle').textContent=on?'⏸ Pause':'▶ Start bubbles';if(on&&!bubStage.querySelector('.bub'))for(let k=0;k<5;k++)spawnBubble(true);bubSync()}
+$('bubToggle').onclick=()=>bubSet(!bubRun);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{bubVisible=es[0].isIntersecting;bubSync()}).observe(bubStage);
+document.addEventListener('visibilitychange',bubSync);bubSync();
+
+let per=jget('pcz_periods',[]);
+function perDraw(){$('perHist').textContent=per.length?'Saved period starts: '+per.map(d=>fmt(new Date(d+'T00:00:00'))).join(', ')+(per.length<2?'. Add one more to get your average.':''):'Each time you save a new start date, it is added to your history.'}
+$('saveCycle').addEventListener('click',()=>{const v=$('lastDate').value;if(!v||v>dkey(new Date()))return;per=[...new Set([...per,v])].sort().slice(-12);sset('pcz_periods',JSON.stringify(per));
+const g=per.slice(1).map((d,i)=>Math.round((new Date(d)-new Date(per[i]))/864e5)).filter(n=>n>=21&&n<=45);
+if(g.length){$('cycleLen').value=Math.round(g.reduce((a,b)=>a+b,0)/g.length);$('saveCycle').onclick()}perDraw()});
+$('perClear').onclick=()=>{per=[];sset('pcz_periods','[]');perDraw()};perDraw();
+let logs=jget('pcz_symptoms',{});
+function logDraw(){$('logList').textContent=Object.keys(logs).sort().reverse().slice(0,14).map(k=>k+': pain '+logs[k].p+'/10, flow '+logs[k].f+', cramps '+logs[k].c).join('\n')}
+$('pain').oninput=()=>$('painVal').textContent=$('pain').value;
+$('logSave').onclick=()=>{logs[dkey(new Date())]={p:$('pain').value,f:$('flow').value,c:$('cramps').value};$('logMsg').textContent=sset('pcz_symptoms',JSON.stringify(logs))?'Saved ♡':'Could not save.';logDraw()};
+const t0=logs[dkey(new Date())];if(t0){$('pain').value=$('painVal').textContent=t0.p;$('flow').value=t0.f;$('cramps').value=t0.c}logDraw();
+
+const HI=[["🔊 Hear again","🔊 Phir se suno"],["Voice settings","Awaaz settings"],["Speed (left","Speed (left = dheere)"],["✕ Close","✕ Band karo"],["🧸 Talk to","🧸 Teddy se baat"],["Tap the mic and","Mic dabao aur bolo. Teddy awaaz mein jawab dega. Ye asli insaan nahi hai. Website chat save nahi karti, par browser aapki awaaz apni speech service ko bhej sakta hai."],["🎤 Tap and","🎤 Dabao aur bolo"],["Or type instead","Ya type karo"],["Listening","Sun raha hoon..."],["Talk to Teddy","Teddy se baat karo 🧸"],["Say anything that is","Jo mann mein hai bolo. Teddy ek automatic dost hai, asli insaan nahi, aur chat save nahi hoti."],["Send","Bhejo 💌"],["Hug Teddy","Teddy ko hug karo 🤗"],["your own little com", "aapka apna comfort corner"], ["Take a breath, get c", "Gehri saans lo, aaram se baitho aur apna khayal rakho. Sab kuch karna zaroori nahi. 💗"], ["How am I feeling?", "Main kaisa feel kar rahi hoon?"], ["I need a hug", "Mujhe ek hug chahiye 🧸"], ["How are you feeling ", "Aaj aap kaisa feel kar rahi ho? 🌸"], ["Choose whatever feel", "Jo sabse kareeb lage woh chuno. Koi judgement nahi."], ["Feeling low", "Mann udaas"], ["Having pain", "Dard hai"], ["Feeling tired", "Thakaan hai"], ["Feeling better", "Behtar lag raha"], ["Your last 7 days", "Pichhle 7 din 📅"], ["Clear mood history", "Mood history hatao"], ["A tiny reminder", "Ek chhota reminder 💌"], ["A little kindness", "Jab bhi zaroorat ho, thoda sa pyaar."], ["Another little note", "Ek aur note"], ["Let's breathe togeth", "Saath mein saans lein 🫧"], ["A gentle breathing b", "Circle ke saath saans andar lo, phir bahar chhodo."], ["Start 1-minute calm", "1 minute calm shuru karo"], ["Comfort checklist", "Comfort checklist 🧸"], ["Choose what feels go", "Aaj jo aapke body ko achha lage, woh chuno."], ["A warm (not hot)", "Pet ke niche halki garam sikai cramps mein aaram de sakti hai. Kapde mein lapet kar rakho."], ["Try a comfortable po", "Aaram wali position, ghutno ke neeche takiya aur thoda shaant time."], ["Keep water nearby", "Paani paas rakho aur thoda-thoda piyo."], ["If it feels okay, tr", "Theek lage to dheere walk ya halki stretching. Dard mein zabardasti nahi."], ["Your cozy soundscape", "Aapka cozy music 🎧"], ["Pick a soft melody", "Ek dhun chuno aur nature sounds mix karo."], ["▶ Play music", "▶ Music chalao"], ["Sleep timer", "Sleep timer"], ["A note from me to yo", "Mera aapke liye note 💗"], ["Save a little messag", "Yahan ek message save karo. Ye isi device par rehta hai."], ["Save my note", "Mera note save karo"], ["Cycle tracker", "Cycle tracker 🌙"], ["Add your last period", "Last period ki start date daalo, agli date ka andaza milega."], ["Last period started ", "Last period kab shuru hua"], ["Cycle length", "Cycle length (din)"], ["Period length", "Period length (din)"], ["Save & check", "Save karke dekho"], ["Water tracker", "Paani tracker 💧"], ["Tap a glass each tim", "Har baar paani piyo to glass tap karo. Roz reset hota hai."], ["Reset today", "Aaj ka reset"], ["Gentle yoga for cram", "Cramps ke liye halka yoga 🧘"], ["Slow, soft stretches", "Dheere stretches jo body ko relax karne mein madad kar sakte hain."], ["Start timer", "Timer shuru karo"], ["Move slowly, never f", "Dheere karo, zabardasti stretch nahi. Dard ho to ruk jao. Tez dard mein doctor se milo."], ["What to eat", "Kya khayein 🍲"], ["Warm home food and p", "Garam ghar ka khana aur paani. Recipe ke liye dish par tap karo (1-2 log; ladoo kuch din chalenge)."], ["Go easy on extra sal", "Zyada namak, tala khana aur caffeine kam rakho. Allergy ya bimari ho to doctor se poochho. Khana ilaaj nahi hai."], ["Iron and protein", "Iron aur protein"], ["Light and easy", "Halka, pet par aasan"], ["Calcium and iron", "Calcium aur iron"], ["Warm and soothing", "Garam aur sukoon wali"], ["Magnesium and quick", "Magnesium aur quick energy"], ["An iron-rich snack", "Iron wala snack"], ["Ingredients:", "Saamaan:"], ["Method:", "Tareeka:"], ["Pressure cook the da", "Dal ko haldi ke saath 3 seeti pakao. Ghee mein jeera-lehsun bhuno, palak 3 minute pakao, dal mila kar 5 minute ubaalo."], ["Rinse the rice and d", "Chawal-dal dho lo. Ghee mein jeera tadka kar sab daalo aur 3-4 seeti lagao."], ["Mix the ragi into co", "Ragi ko thande paani mein gholo, chalate hue 7-8 minute pakao. Doodh, elaichi daalo; aanch band karke gud milao."], ["Boil the ginger and ", "Adrak aur tulsi 5-7 minute ubaalo, chhaan lo, thoda thanda karke shahad ya nimbu milao."], ["Blend everything", "Sab 1 minute mixer mein chalao aur turant piyo."], ["Grind the chana", "Chana peeso. Gud, ghee, elaichi mila kar chhote ladoo banao."], ["Gratitude jar", "Gratitude jar 🫙"], ["Drop in one small go", "Aaj ki ek achhi baat daalo. Bhaari din par ek nikaal kar padho."], ["Add to jar", "Jar mein daalo 🌸"], ["Pick a random note", "Koi ek note nikalo 🎁"], ["Brain dump", "Mann halka karo 🎈"], ["Write down whatever ", "Jo dimaag mein hai likho aur uda do. Kuch save nahi hota."], ["Let it go", "Jaane do 🎈"], ["Calm bubble pop", "Bubble pop 🫧"], ["Tap the bubbles", "Bubbles ko aaram se phodo."], ["▶ 45-second challeng", "▶ 45 second challenge"], ["Swipe or tap.", "Swipe ya tap karo. ⭐ = 5 points, 💗 = pyara message. Jaldi phodo to combo!"], ["Symptom log", "Symptom log 📝"], ["Note how today feels", "Aaj kaisa lag raha hai, likh lo. Doctor ko dikhane mein kaam aayega."], ["Save today", "Aaj ka save karo"], ["When to see a doctor", "Doctor ko kab dikhayein 🩺"], ["You need to change y", "Har 1-2 ghante mein pad ya tampon badalna pade."], ["Bleeding lasts more ", "Bleeding 7 din se zyada chale."], ["Pain is severe or st", "Dard bahut tez ho ya roz ke kaam ruk jayein."], ["You bleed between pe", "Periods ke beech ya sex ke baad bleeding ho."], ["Your periods change,", "Periods badlein, ruk jayein, aksar late hon, ya pregnancy ho sakti ho."], ["Fainting, or very he", "Behoshi, ya chakkar ke saath bahut zyada bleeding? Turant medical help lo."], ["Backup & restore", "Backup aur restore 💾"], ["Everything here is s", "Sab kuch isi device par save hai. Phone badalne se pehle backup file bana lo."], ["Download backup", "Backup download karo 💾"], ["Restore from text", "Text se restore karo"], ["Made with care", "Pyaar se banaya, sirf aapke liye. ♡"]];
+let lang=sget('pcz_lang')||'en';
+HI.unshift(['Play your piano','Apna piano bajao 🎹'],['Tap the keys and play anything','Keys dabao aur jo mann kare bajao. Koi rule nahi hai.'],['On a computer, use A S D F','Computer par neeche wali row ke liye A S D F G H J K aur W E T Y U dabao.']);
+function tr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=root.nodeType===3?[root]:[];while(w.nextNode())list.push(w.currentNode);
+list.forEach(n=>{const p=n.parentElement;if(!p||p.closest('script,textarea,.tmsg,.message-chip,#gPicked,#heroName,#langBtn'))return;
+if(lang==='en'){if(n._en!==undefined){n.nodeValue=n._en;delete n._en}return}
+const t=(n._en===undefined?n.nodeValue:n._en).trim(),m=t&&HI.find(x=>t.startsWith(x[0]));if(m){if(n._en===undefined)n._en=n.nodeValue;n.nodeValue=m[1]}})}
+function setLang(){tr(document.body);$('langBtn').textContent=lang==='en'?'Hinglish':'English'}
+$('langBtn').onclick=()=>{lang=lang==='en'?'hi':'en';sset('pcz_lang',lang);setLang()};
+new MutationObserver(ms=>{if(lang==='hi')ms.forEach(m=>m.addedNodes.forEach(tr))}).observe(document.body,{childList:true,subtree:true});
+setLang();
+
+const CRISIS=/suicid|kill (myself|me)|end (my life|it all)|want(ed)? to die|wanna die|self[- ]?harm|(hurt|cut)(ting)? myself|no reason to live|better off without me|don'?t want to (live|be alive)|mar(na)? (ja|chah)|mar ja(u|o)|jeena nahi|jina nahi|khud ?ko (nuksan|hurt|maar)|khud ?kushi|aatmahatya|atmahatya|मरना|मर जा(ना|ऊ|ऊं|ऊँ)|आत्महत्या|खु?ख?ु?द ?कुशी|ख़ुदकुशी|जीना नहीं|जीने का मन|खुद को (नुकसान|चोट|मार)/i;
+const TB=[
+[/pain|cramp|hurt|dard|दर्द/i,"I am sorry it hurts. Try a warm water bottle and rest. If the pain is very bad or unusual, please tell someone and see a doctor. Where does it hurt most?","Dard ho raha hai, mujhe bura laga. Garam paani ki bottle aur thoda aaram try karo. Bahut tez ya alag sa dard ho to kisi ko batao aur doctor ko dikhao. Sabse zyada kahan dard hai?"],
+[/sad|cry|low|udaas|rona|ro rahi|उदास|रोना|रो रही/i,"I am here with you. You can cry if you need to. What made today feel heavy?","Main tumhare saath hoon. Rona aaye to ro lo. Aaj kis baat se mann bhaari hai?"],
+[/angry|irritat|gussa|chid|गुस्सा|चिढ़/i,"That sounds really frustrating. Let it out here. What happened?","Lagta hai bahut chidh ho rahi hai. Yahan nikaal do. Kya hua?"],
+[/stress|anxi|worr|scared|tension|darr|ghabra|टेंशन|डर|घबरा|चिंता/i,"Let us slow down together. Breathe in for 4, out for 6. What is worrying you the most?","Chalo saath mein dheere ho jaate hain. 4 tak saans andar, 6 tak bahar. Sabse zyada kis baat ki tension hai?"],
+[/tired|sleep|thak|neend|थक|नींद/i,"Your body is asking for rest. Can you lie down for a few minutes?","Body aaram maang rahi hai. Kya thodi der let sakti ho?"],
+[/alone|lonely|akel|अकेल/i,"I am glad you told me. Is there one person you could message today, even just a hello?","Achha kiya jo bataya. Koi ek insaan hai jise aaj bas hi bhej sako?"],
+[/happy|good|better|khush|achh?a|खुश|अच्छा/i,"Yay! That makes my fluffy heart happy. What was the nice part?","Arey waah! Mera naram dil khush ho gaya. Kya achha hua?"],
+[/thank|shukriya|धन्यवाद|शुक्रिया/i,"Always. Here is a soft teddy hug. 🤗","Hamesha. Ye lo ek naram teddy hug. 🤗"],
+[/^((hi|hello|hey|hii+)\b|हेलो|हाय|नमस्ते)/i,"Hi! I am so happy to see you. How is your heart today?","Hi! Tumhe dekh kar achha laga. Aaj mann kaisa hai?"]];
+const TD=[["I am listening. Tell me a little more.","Main sun raha hoon. Thoda aur batao."],["How does that feel for you right now?","Abhi tumhe kaisa lag raha hai?"],["What would make the next hour a bit easier?","Agla ek ghanta thoda aasaan kaise ho sakta hai?"]];
+const KB=[["first period|pehla period|menarche|पहला", "Most girls get their first period between 10 and 15. It can be irregular for the first couple of years. If it has not started by 15, see a doctor.", "Pehla period aksar 10 se 15 saal mein aata hai. Shuru ke 1-2 saal irregular ho sakta hai. 15 tak na aaye to doctor se milo."], ["pregnan|pregnant|प्रेग|गर्भ", "Pregnancy is possible even from sex during a period. If you had sex and your period is late, take a home test and see a doctor.", "Period ke dauran sex se bhi pregnancy ho sakti hai. Sex hua ho aur period late ho to test karo aur doctor se milo."], ["\\blate\\b|miss|delay|nahi aaya|लेट|नहीं आया", "Stress, weight change, illness, thyroid, PCOS or pregnancy can delay a period. If pregnancy is possible, take a test. If you miss 3 in a row, see a doctor.", "Stress, weight badalna, bimari, thyroid, PCOS ya pregnancy se period late ho sakta hai. Pregnancy ho sakti ho to test karo. Lagataar 3 miss hon to doctor se milo."], ["irregular|cycle|kitne din baad|साइकिल", "An adult cycle is usually 21 to 35 days, counted from the first day of one period to the next. Teenagers can vary more.", "Adult cycle aam taur par 21 se 35 din ka hota hai, ek period ke pehle din se agle tak. Teenagers mein zyada badal sakta hai."], ["how long|kitne din|कितने दिन", "A period usually lasts 2 to 7 days. More than 7 days is worth showing a doctor.", "Period aksar 2 se 7 din chalta hai. 7 din se zyada ho to doctor ko dikhao."], ["heavy|zyada bleeding|ज़्यादा|ज्यादा", "Changing a pad every 1 to 2 hours is heavy bleeding. See a doctor. If you feel faint or dizzy, get help right away.", "Har 1-2 ghante mein pad badalna pade to bleeding heavy hai, doctor ko dikhao. Chakkar ya behoshi lage to turant madad lo."], ["clot|thakke|थक्के", "Small clots can be normal. Large ones, about the size of a coin or bigger, or many of them, should be checked.", "Chhote clots normal ho sakte hain. Sikke jitne bade ya bahut saare hon to check karao."], ["colou?r|brown|black|rang|रंग|भूरा", "Bright red, dark red and brown can all be normal. Grey colour, a bad smell or itching needs a doctor.", "Laal, gehra laal aur brown normal ho sakte hain. Grey rang, badbu ya khujli ho to doctor ko dikhao."], ["cramp|दर्द|pain|dard", "Try warmth on your tummy, gentle movement and rest. Ask a doctor or pharmacist which pain medicine is safe for you. Severe pain needs a check.", "Pet par garam sikai, halki movement aur aaram try karo. Kaunsi painkiller safe hai, doctor ya pharmacist se poochho. Tez dard ho to check karao."], ["\\bpms\\b|mood swing|मूड", "PMS can bring mood swings, bloating and sore breasts before a period. Sleep, movement and less salt may help. If it disrupts life, see a doctor.", "PMS mein period se pehle mood swings, bloating aur breast mein dard ho sakta hai. Neend, halki exercise aur kam namak madad kar sakte hain."], ["tampon|menstrual cup|\\bcup\\b|टैम्पोन|कप", "Change a tampon every 4 to 8 hours, never longer than 8. Empty and clean a cup as its instructions say. Sudden fever, rash or feeling faint needs urgent care.", "Tampon har 4 se 8 ghante mein badlo, 8 se zyada nahi. Cup instructions ke hisaab se khali aur saaf karo. Achanak bukhar, rash ya behoshi ho to turant doctor."], ["\\bpads?\\b|पैड", "Change your pad every 4 to 6 hours, sooner if full. Wrap it and put it in a bin, not the toilet.", "Pad har 4 se 6 ghante mein badlo, bhar jaye to pehle. Lapet kar dustbin mein daalo, toilet mein nahi."], ["bath|hair|nahana|wash|clean|नहा|साफ", "Bathing and hair washing are fine during a period. Wash outside with water; no need to clean inside the vagina.", "Period mein nahana aur baal dhona bilkul theek hai. Bahar paani se saaf karo, andar dhone ki zaroorat nahi."], ["exercise|yoga|gym|walk|व्यायाम", "Light exercise, walking and yoga are safe for most people and may ease cramps. Rest if you feel unwell.", "Halki exercise, walk aur yoga zyada logon ke liye safe hain aur cramps kam kar sakte hain. Tabiyat theek na ho to aaram karo."], ["\\beat|food|khana|khaun|achar|pickle|खाना|खाऊं|अचार", "Eat iron-rich food like greens, dal and jaggery, and drink water. Pickle or sour food does not harm a period.", "Hari sabzi, dal, gud jaise iron wale khane lo aur paani piyo. Achaar ya khatta khane se period ko nuksan nahi hota."], ["ovulat|fertile|ओव्यूलेशन", "Ovulation is when an egg is released, roughly 14 days before the next period. Do not rely on this alone to prevent pregnancy.", "Ovulation mein egg release hota hai, aksar agle period se lagbhag 14 din pehle. Pregnancy rokne ke liye sirf is par bharosa mat karo."], ["pcos|pcod|पीसीओ", "PCOS is a hormone condition that can cause irregular periods, acne and extra hair. A doctor can test and help manage it.", "PCOS hormone ki condition hai jisse irregular period, pimples aur extra baal ho sakte hain. Doctor test karke madad kar sakte hain."], ["endometri|एंडोमे", "Endometriosis is tissue like the womb lining growing elsewhere. It can cause very painful periods. Please see a gynaecologist.", "Endometriosis mein bachedani ki lining jaisa tissue bahar badhta hai. Bahut dard wale period ho sakte hain. Gynaecologist se milo."], ["discharge|white|safed|सफेद", "Clear or white discharge without smell is usually normal. Itching, bad smell or yellow-green colour needs a doctor.", "Bina badbu wala saaf ya safed discharge aksar normal hai. Khujli, badbu ya peela-hara rang ho to doctor ko dikhao."], ["an[ae]mi|weak|kamzor|कमजोर|कमज़ोर", "Blood loss can lower iron and cause tiredness or breathlessness. A blood test can check. Ask a doctor before iron tablets.", "Khoon jaane se iron kam ho sakta hai, thakaan ya saans phool sakti hai. Blood test karao. Iron tablet doctor se poochh kar lo."], ["doctor|डॉक्टर", "See a doctor for very heavy bleeding, more than 7 days, severe pain, bleeding between periods, or big changes in your cycle.", "Bahut heavy bleeding, 7 din se zyada, tez dard, periods ke beech bleeding ya cycle mein bada badlav ho to doctor se milo."], ["what is (a )?period|period (kya|kyu)|why.*period|क्या होता|क्यों आता", "A period is the monthly shedding of the womb lining when there is no pregnancy. It is normal and nothing to be ashamed of.", "Period mein, pregnancy na hone par, bachedani ki lining har mahine bahar nikalti hai. Ye bilkul normal hai, sharm ki baat nahi."]].map(x=>[new RegExp(x[0],'i'),x[1],x[2]]);
+const SMALL=[["how are (you|u)|how r u|how do you do|kais[ei] ho|kya haal|कैस[ेी] हो|क्या हाल", "I am feeling soft and cozy, thank you for asking! How are you feeling today?", "Main ekdum naram aur cozy hoon, poochhne ke liye thank you! Tum kaisi ho?"], ["your name|who are you|tum(hara|hari)? (naam|kaun)|aap kaun|नाम क्या|कौन हो", "I am Teddy, your little comfort friend. I am an automated helper, not a real person.", "Main Teddy hoon, tumhara chhota comfort dost. Main automatic helper hoon, asli insaan nahi."], ["are you (real|human|a bot|ai)|asli ho|insaan ho|असली हो|इंसान हो", "No, I am not a real person. I am a little program that replies with words written for me.", "Nahi, main asli insaan nahi hoon. Main ek chhota program hoon jo likhe hue jawab deta hai."], ["what (are you|r u) doing|wyd|kya kar rah|क्या कर रह", "I am right here, waiting to hear from you. What are you doing?", "Main yahin hoon, tumhari baat sunne ke liye. Tum kya kar rahi ho?"], ["what can you do|help me|madad|मदद", "I can chat with you, answer common period questions and give you a teddy hug. What do you need?", "Main tumse baat kar sakta hoon, period ke aam sawaal bata sakta hoon aur hug de sakta hoon. Kya chahiye?"], ["good morning|सुप्रभात|गुड मॉर्निंग", "Good morning! Have some water and start gently today.", "Good morning! Thoda paani piyo aur din aaram se shuru karo."], ["good night|shubh ratri|शुभ रात्रि|गुड नाइट", "Good night. Get cozy and rest well. 🌙", "Good night. Aaram se so jao. 🌙"], ["love (you|u)|pyaar|pyar|प्यार", "That is so sweet. Here is a big teddy hug for you. 🤗", "Kitni pyari baat hai. Ye lo ek bada teddy hug. 🤗"], ["joke|hasao|चुटकुला|जोक", "Why did the teddy skip dessert? Because it was already stuffed!", "Teddy ne mithai kyun nahi khayi? Kyunki uske andar pehle se rui bhari thi!"], ["bored|bor ho|बोर", "Try the bubble game, a calm song, or tell me one nice thing from today.", "Bubble game khelo, koi shaant gaana suno, ya aaj ki ek achhi baat batao."], ["\\bbye\\b|see you|alvida|बाय|अलविदा", "Bye! Be gentle with yourself. I am here when you come back.", "Bye! Apna khayal rakhna. Wapas aao to main yahin milunga."]].map(x=>[new RegExp(x[0],'i'),x[1],x[2]]);
+let tn=0,serious=false;
+function tSay(t,me){const d=document.createElement('div');d.className='tmsg'+(me?' me':'');d.textContent=t;$('tChat').appendChild(d);$('tChat').scrollTop=$('tChat').scrollHeight}
+function tReply(v){const h=lang==='hi'?1:0;
+if(CRISIS.test(v)){serious=true;$('teddyCard').classList.add('still');return["I am really glad you told me. I want you to be safe. I am only an automated teddy, so please call Tele-MANAS on 14416 (free, India) or 112 now, and tell someone near you. Do not stay alone.","Achha kiya jo bataya. Main chahta hoon ki tum surakshit raho. Main sirf ek automatic teddy hoon, isliye abhi Tele-MANAS 14416 (free) ya 112 par call karo, aur paas ke kisi insaan ko batao. Akele mat raho."][h]}
+if(serious)return["Please reach a real person now: call 14416 or 112, or ask someone you trust to sit with you.","Abhi kisi asli insaan se baat karo: 14416 ya 112 par call karo, ya kisi bharose wale ko apne paas bulao."][h];
+const m=KB.find(x=>x[0].test(v))||SMALL.find(x=>x[0].test(v))||TB.find(x=>x[0].test(v));if(m)return m[1+h];
+if(/\?|^(what|why|how|can|is|does)\b|\b(kya|kyu|kaise)\b|क्या|क्यों|कैसे/i.test(v))return["I do not know that one yet. A doctor can answer it properly. You can ask me about periods, pain, pads or food.","Iska jawab mujhe abhi nahi pata. Doctor sahi batayenge. Mujhse periods, dard, pads ya khane ke baare mein poochho."][h];
+return TD[tn++%TD.length][h]}
+function tSend(){const v=$('tIn').value.trim();if(!v)return;tSay(v,true);$('tIn').value='';const a=tReply(v);tPrime();tSpeak(a);setTimeout(()=>tSay(a),300)}
+let tPrimed=false;function tPrime(){if(tPrimed||!window.speechSynthesis)return;tPrimed=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+
+const SS=window.speechSynthesis;let tVoices=[],tLast='',tWait=null;
+const vScore=v=>(/en[-_]IN/i.test(v.lang)?6:/en[-_](GB|US)/i.test(v.lang)?3:0)+(/natural|neural|enhanced|premium/i.test(v.name)?5:0)+(/google/i.test(v.name)?2:0)+(/female|heera|neerja|veena|samantha/i.test(v.name)?2:0);
+function vLoad(){if(!SS)return;tVoices=SS.getVoices().filter(v=>/^(en|hi)/i.test(v.lang)).sort((x,y)=>vScore(y)-vScore(x));const sel=$('tVoice'),saved=sget('pcz_voice');sel.innerHTML='';tVoices.forEach(v=>sel.add(new Option(v.name+' ('+v.lang+')',v.name)));if(tVoices.some(v=>v.name===saved))sel.value=saved}
+function duck(on){if(master)master.gain.setTargetAtTime(Number($('volume').value)/100*1.8*(on?.15:1),audioCtx.currentTime,.2)}
+const VMAP={"Most girls get their first period between 10 and 15. It can be irregular for the first couple of years. If it has not started by 15, see a doctor.":"en/01","Pehla period aksar 10 se 15 saal mein aata hai. Shuru ke 1-2 saal irregular ho sakta hai. 15 tak na aaye to doctor se milo.":"hi/01","Pregnancy is possible even from sex during a period. If you had sex and your period is late, take a home test and see a doctor.":"en/02","Period ke dauran sex se bhi pregnancy ho sakti hai. Sex hua ho aur period late ho to test karo aur doctor se milo.":"hi/02","Stress, weight change, illness, thyroid, PCOS or pregnancy can delay a period. If pregnancy is possible, take a test. If you miss 3 in a row, see a doctor.":"en/03","Stress, weight badalna, bimari, thyroid, PCOS ya pregnancy se period late ho sakta hai. Pregnancy ho sakti ho to test karo. Lagataar 3 miss hon to doctor se milo.":"hi/03","An adult cycle is usually 21 to 35 days, counted from the first day of one period to the next. Teenagers can vary more.":"en/04","Adult cycle aam taur par 21 se 35 din ka hota hai, ek period ke pehle din se agle tak. Teenagers mein zyada badal sakta hai.":"hi/04","A period usually lasts 2 to 7 days. More than 7 days is worth showing a doctor.":"en/05","Period aksar 2 se 7 din chalta hai. 7 din se zyada ho to doctor ko dikhao.":"hi/05","Changing a pad every 1 to 2 hours is heavy bleeding. See a doctor. If you feel faint or dizzy, get help right away.":"en/06","Har 1-2 ghante mein pad badalna pade to bleeding heavy hai, doctor ko dikhao. Chakkar ya behoshi lage to turant madad lo.":"hi/06","Small clots can be normal. Large ones, about the size of a coin or bigger, or many of them, should be checked.":"en/07","Chhote clots normal ho sakte hain. Sikke jitne bade ya bahut saare hon to check karao.":"hi/07","Bright red, dark red and brown can all be normal. Grey colour, a bad smell or itching needs a doctor.":"en/08","Laal, gehra laal aur brown normal ho sakte hain. Grey rang, badbu ya khujli ho to doctor ko dikhao.":"hi/08","Try warmth on your tummy, gentle movement and rest. Ask a doctor or pharmacist which pain medicine is safe for you. Severe pain needs a check.":"en/09","Pet par garam sikai, halki movement aur aaram try karo. Kaunsi painkiller safe hai, doctor ya pharmacist se poochho. Tez dard ho to check karao.":"hi/09","PMS can bring mood swings, bloating and sore breasts before a period. Sleep, movement and less salt may help. If it disrupts life, see a doctor.":"en/10","PMS mein period se pehle mood swings, bloating aur breast mein dard ho sakta hai. Neend, halki exercise aur kam namak madad kar sakte hain.":"hi/10","Change a tampon every 4 to 8 hours, never longer than 8. Empty and clean a cup as its instructions say. Sudden fever, rash or feeling faint needs urgent care.":"en/11","Tampon har 4 se 8 ghante mein badlo, 8 se zyada nahi. Cup instructions ke hisaab se khali aur saaf karo. Achanak bukhar, rash ya behoshi ho to turant doctor.":"hi/11","Change your pad every 4 to 6 hours, sooner if full. Wrap it and put it in a bin, not the toilet.":"en/12","Pad har 4 se 6 ghante mein badlo, bhar jaye to pehle. Lapet kar dustbin mein daalo, toilet mein nahi.":"hi/12","Bathing and hair washing are fine during a period. Wash outside with water; no need to clean inside the vagina.":"en/13","Period mein nahana aur baal dhona bilkul theek hai. Bahar paani se saaf karo, andar dhone ki zaroorat nahi.":"hi/13","Light exercise, walking and yoga are safe for most people and may ease cramps. Rest if you feel unwell.":"en/14","Halki exercise, walk aur yoga zyada logon ke liye safe hain aur cramps kam kar sakte hain. Tabiyat theek na ho to aaram karo.":"hi/14","Eat iron-rich food like greens, dal and jaggery, and drink water. Pickle or sour food does not harm a period.":"en/15","Hari sabzi, dal, gud jaise iron wale khane lo aur paani piyo. Achaar ya khatta khane se period ko nuksan nahi hota.":"hi/15","Ovulation is when an egg is released, roughly 14 days before the next period. Do not rely on this alone to prevent pregnancy.":"en/16","Ovulation mein egg release hota hai, aksar agle period se lagbhag 14 din pehle. Pregnancy rokne ke liye sirf is par bharosa mat karo.":"hi/16","PCOS is a hormone condition that can cause irregular periods, acne and extra hair. A doctor can test and help manage it.":"en/17","PCOS hormone ki condition hai jisse irregular period, pimples aur extra baal ho sakte hain. Doctor test karke madad kar sakte hain.":"hi/17","Endometriosis is tissue like the womb lining growing elsewhere. It can cause very painful periods. Please see a gynaecologist.":"en/18","Endometriosis mein bachedani ki lining jaisa tissue bahar badhta hai. Bahut dard wale period ho sakte hain. Gynaecologist se milo.":"hi/18","Clear or white discharge without smell is usually normal. Itching, bad smell or yellow-green colour needs a doctor.":"en/19","Bina badbu wala saaf ya safed discharge aksar normal hai. Khujli, badbu ya peela-hara rang ho to doctor ko dikhao.":"hi/19","Blood loss can lower iron and cause tiredness or breathlessness. A blood test can check. Ask a doctor before iron tablets.":"en/20","Khoon jaane se iron kam ho sakta hai, thakaan ya saans phool sakti hai. Blood test karao. Iron tablet doctor se poochh kar lo.":"hi/20","See a doctor for very heavy bleeding, more than 7 days, severe pain, bleeding between periods, or big changes in your cycle.":"en/21","Bahut heavy bleeding, 7 din se zyada, tez dard, periods ke beech bleeding ya cycle mein bada badlav ho to doctor se milo.":"hi/21","A period is the monthly shedding of the womb lining when there is no pregnancy. It is normal and nothing to be ashamed of.":"en/22","Period mein, pregnancy na hone par, bachedani ki lining har mahine bahar nikalti hai. Ye bilkul normal hai, sharm ki baat nahi.":"hi/22","I am feeling soft and cozy, thank you for asking! How are you feeling today?":"en/23","Main ekdum naram aur cozy hoon, poochhne ke liye thank you! Tum kaisi ho?":"hi/23","I am Teddy, your little comfort friend. I am an automated helper, not a real person.":"en/24","Main Teddy hoon, tumhara chhota comfort dost. Main automatic helper hoon, asli insaan nahi.":"hi/24","No, I am not a real person. I am a little program that replies with words written for me.":"en/25","Nahi, main asli insaan nahi hoon. Main ek chhota program hoon jo likhe hue jawab deta hai.":"hi/25","I am right here, waiting to hear from you. What are you doing?":"en/26","Main yahin hoon, tumhari baat sunne ke liye. Tum kya kar rahi ho?":"hi/26","I can chat with you, answer common period questions and give you a teddy hug. What do you need?":"en/27","Main tumse baat kar sakta hoon, period ke aam sawaal bata sakta hoon aur hug de sakta hoon. Kya chahiye?":"hi/27","Good morning! Have some water and start gently today.":"en/28","Good morning! Thoda paani piyo aur din aaram se shuru karo.":"hi/28","Good night. Get cozy and rest well. 🌙":"en/29","Good night. Aaram se so jao. 🌙":"hi/29","That is so sweet. Here is a big teddy hug for you. 🤗":"en/30","Kitni pyari baat hai. Ye lo ek bada teddy hug. 🤗":"hi/30","Why did the teddy skip dessert? Because it was already stuffed!":"en/31","Teddy ne mithai kyun nahi khayi? Kyunki uske andar pehle se rui bhari thi!":"hi/31","Try the bubble game, a calm song, or tell me one nice thing from today.":"en/32","Bubble game khelo, koi shaant gaana suno, ya aaj ki ek achhi baat batao.":"hi/32","Bye! Be gentle with yourself. I am here when you come back.":"en/33","Bye! Apna khayal rakhna. Wapas aao to main yahin milunga.":"hi/33","I am sorry it hurts. Try a warm water bottle and rest. If the pain is very bad or unusual, please tell someone and see a doctor. Where does it hurt most?":"en/34","Dard ho raha hai, mujhe bura laga. Garam paani ki bottle aur thoda aaram try karo. Bahut tez ya alag sa dard ho to kisi ko batao aur doctor ko dikhao. Sabse zyada kahan dard hai?":"hi/34","I am here with you. You can cry if you need to. What made today feel heavy?":"en/35","Main tumhare saath hoon. Rona aaye to ro lo. Aaj kis baat se mann bhaari hai?":"hi/35","That sounds really frustrating. Let it out here. What happened?":"en/36","Lagta hai bahut chidh ho rahi hai. Yahan nikaal do. Kya hua?":"hi/36","Let us slow down together. Breathe in for 4, out for 6. What is worrying you the most?":"en/37","Chalo saath mein dheere ho jaate hain. 4 tak saans andar, 6 tak bahar. Sabse zyada kis baat ki tension hai?":"hi/37","Your body is asking for rest. Can you lie down for a few minutes?":"en/38","Body aaram maang rahi hai. Kya thodi der let sakti ho?":"hi/38","I am glad you told me. Is there one person you could message today, even just a hello?":"en/39","Achha kiya jo bataya. Koi ek insaan hai jise aaj bas hi bhej sako?":"hi/39","Yay! That makes my fluffy heart happy. What was the nice part?":"en/40","Arey waah! Mera naram dil khush ho gaya. Kya achha hua?":"hi/40","Always. Here is a soft teddy hug. 🤗":"en/41","Hamesha. Ye lo ek naram teddy hug. 🤗":"hi/41","Hi! I am so happy to see you. How is your heart today?":"en/42","Hi! Tumhe dekh kar achha laga. Aaj mann kaisa hai?":"hi/42","I am listening. Tell me a little more.":"en/43","Main sun raha hoon. Thoda aur batao.":"hi/43","How does that feel for you right now?":"en/44","Abhi tumhe kaisa lag raha hai?":"hi/44","What would make the next hour a bit easier?":"en/45","Agla ek ghanta thoda aasaan kaise ho sakta hai?":"hi/45","I am really glad you told me. I want you to be safe. I am only an automated teddy, so please call Tele-MANAS on 14416 (free, India) or 112 now, and tell someone near you. Do not stay alone.":"en/46","Achha kiya jo bataya. Main chahta hoon ki tum surakshit raho. Main sirf ek automatic teddy hoon, isliye abhi Tele-MANAS 14416 (free) ya 112 par call karo, aur paas ke kisi insaan ko batao. Akele mat raho.":"hi/46","Please reach a real person now: call 14416 or 112, or ask someone you trust to sit with you.":"en/47","Abhi kisi asli insaan se baat karo: 14416 ya 112 par call karo, ya kisi bharose wale ko apne paas bulao.":"hi/47","I do not know that one yet. A doctor can answer it properly. You can ask me about periods, pain, pads or food.":"en/48","Iska jawab mujhe abhi nahi pata. Doctor sahi batayenge. Mujhse periods, dard, pads ya khane ke baare mein poochho.":"hi/48"},tAudio=new Audio();
+function tSpeak(t){tHush();tLast=t;const id=VMAP[t];if(!id)return tTTS(t);const fb=()=>{tAudio.onerror=null;tTTS(t)};
+tAudio.onplay=()=>{duck(true);$('tFace').classList.add('talk')};tAudio.onended=()=>{duck(false);$('tFace').classList.remove('talk')};
+tAudio.onerror=fb;tAudio.src='audio/'+id+'.mp3';tAudio.play().catch(e=>{if(e.name!=='AbortError'&&tAudio.onerror)fb()})}
+let tRun=0,tKeep=[];function tHush(){tRun++;tAudio.onerror=null;tAudio.pause();clearTimeout(tWait);if(SS)SS.cancel();duck(false);$('tFace').classList.remove('talk')}
+function tTTS(t){if(!SS)return;tLast=t;tHush();
+const clean=t.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').replace(/14416/g,'1, 4, 4, 1, 6').replace(/\b112\b/g,'1, 1, 2');
+const parts=clean.match(/[^.!?]+[.!?]*/g)||[],v=tVoices.find(x=>x.name===$('tVoice').value);
+const run=++tRun;const say=voice=>{duck(true);tKeep=[];let started=false,retried=false;
+const retry=()=>{if(run!==tRun||retried||!voice)return;retried=true;SS.cancel();$('tStat').textContent='That voice did not work, so Teddy is using the default voice.';setTimeout(()=>{if(run===tRun)say(null)},100)};
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-IN';u.rate=Number($('tRate').value);u.pitch=1;u.volume=1;
+const done=()=>{if(i===parts.length-1&&run===tRun){$('tFace').classList.remove('talk');duck(false)}};
+u.onstart=()=>{started=true;$('tFace').classList.add('talk')};u.onend=done;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted'&&!started&&voice)retry();else done()};tKeep.push(u);SS.speak(u)});
+SS.resume();setTimeout(()=>{if(!started)retry()},3000)};
+tWait=setTimeout(()=>say(v),150)}
+if(SS){vLoad();SS.onvoiceschanged=vLoad}
+$('tVoice').onchange=()=>{sset('pcz_voice',$('tVoice').value);tSpeak('Hi, I am Teddy. I am here with you.')};
+$('tRate').value=sget('pcz_rate')||'0.85';$('tRate').onchange=()=>{sset('pcz_rate',$('tRate').value);tSpeak('Is this speed comfortable for you?')};
+$('tAgain').onclick=()=>{if(tLast)tSpeak(tLast)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(!SR){$('tMic').disabled=true;$('tStat').textContent='Voice does not work in this browser. Try Chrome, or type below.'}
+$('tMic').onclick=()=>{if(rec){rec.stop();return}tHush();
+rec=new SR();rec.lang=lang==='hi'?'hi-IN':'en-IN';rec.interimResults=false;
+rec.onresult=e=>{$('tIn').value=e.results[0][0].transcript.slice(0,300);$('tStat').textContent='';tSend()};
+rec.onerror=e=>{$('tStat').textContent=e.error==='not-allowed'?'Please allow the microphone in your browser settings.':'I could not hear that. Tap and try again.'};
+rec.onend=()=>{rec=null;$('tFace').classList.remove('listen');$('tMic').textContent='🎤 Tap and speak';if($('tStat').textContent==='Listening...')$('tStat').textContent=''};
+try{rec.start();$('tMic').textContent='⏹ Stop';$('tFace').classList.add('listen');$('tFace').classList.remove('talk');$('tStat').textContent='Listening...'}catch(e){rec=null}};
+function tOpen(){$('teddyCard').classList.add('open');document.body.style.overflow='hidden'}
+function tShut(){$('teddyCard').classList.remove('open');document.body.style.overflow='';if(rec)rec.abort();$('tFace').classList.remove('talk','listen');tHush()}
+$('tFab').onclick=tOpen;$('tClose').onclick=tShut;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('teddyCard').classList.contains('open'))tShut()});
+document.querySelectorAll('.tq').forEach(b=>b.onclick=()=>{$('tIn').value=b.textContent;tSend()});
+$('tSend').onclick=tSend;$('tIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tSend()}};
+$('tHug').onclick=()=>{if(serious)tSay(tReply(''));else hugOpen()};
+tSay(lang==='hi'?'Hi! Main Teddy hoon 🧸 Aaj mann mein kya hai?':'Hi! I am Teddy 🧸 What is on your mind today?');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const pinHash=p=>{let h=5381;for(const c of 'pcz:'+p)h=(h*33^c.charCodeAt(0))>>>0;return String(h)};
+let pinFails=0,pinWait=false,pinAway=0,pinWipe=false;
+function lockNow(){if(!sget('pcz_pin'))return;tShut();document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));document.documentElement.classList.add('locked');document.querySelector('.wrap').inert=true;$('pinIn').value='';$('pinMsg').textContent='';pinWipe=false;$('pinForgot').textContent='Forgot PIN?';$('pinIn').focus()}
+function unlock(){document.documentElement.classList.remove('locked');document.querySelector('.wrap').inert=false}
+$('pinIn').oninput=()=>{const v=$('pinIn').value.replace(/\D/g,'');$('pinIn').value=v;if(v.length<4||pinWait)return;
+if(pinHash(v)===sget('pcz_pin')){pinFails=0;unlock();return}
+$('pinIn').value='';pinFails++;if(pinFails>=5){pinWait=true;$('pinIn').disabled=true;$('pinMsg').textContent='Too many tries. Wait 30 seconds.';setTimeout(()=>{pinWait=false;pinFails=0;$('pinIn').disabled=false;$('pinMsg').textContent=''},30000)}else $('pinMsg').textContent='Wrong PIN. Try again.'};
+$('pinForgot').onclick=()=>{if(!pinWipe){pinWipe=true;$('pinForgot').textContent='Yes, erase everything';$('pinMsg').textContent='This deletes all saved notes, moods, cycle dates and the PIN on this device. Tap again to confirm, or reload the page to cancel.';return}
+try{Object.keys(localStorage).filter(k=>k.startsWith('pcz_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+$('pinSet').onclick=()=>{const v=$('pinNew').value;if(!/^\d{4}$/.test(v)){$('pinState').textContent='Enter exactly 4 digits.';return}$('pinState').textContent=sset('pcz_pin',pinHash(v))?'PIN saved. Remember it well.':'Could not save in this browser.';$('pinNew').value=''};
+$('pinOff').onclick=()=>{try{localStorage.removeItem('pcz_pin')}catch(e){}$('pinState').textContent='PIN lock is off.'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pinAway=Date.now();else if(pinAway&&Date.now()-pinAway>60000)lockNow()});
+lockNow();
+
+const inCard=q=>document.querySelector(q).closest('.card');
+const PAGES={home:[document.querySelector('.hero'),$('remindBox'),$('moodCard'),inCard('#noteText'),inCard('.tiles'),$('foodCard'),$('backupCard')],
+track:[$('cycleCard'),$('logCard'),inCard('#glasses'),$('docCard')],
+relax:[inCard('#stage'),$('musicCard'),$('yogaCard'),$('gratCard'),$('dumpCard'),$('bubCard')],
+piano:[$('pianoCard')]};
+function pPlay(m,b){chimePending=false;if(playing||Object.values(layers).some(Boolean))stopAll();tHush();
+if(setupAudio()){applyVolume();tone(master,m,audioCtx.currentTime+.01,1.4,.26,[[1,1],[2,.18],[3,.04]])}b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150)}
+const pMap={};[['pHigh',72],['pLow',60]].forEach(([id,base])=>{for(let i=0;i<=12;i++){const m=base+i,b=document.createElement('button');if([1,3,6,8,10].includes(i%12))b.className='black';b.setAttribute('aria-label',['C','C sharp','D','D sharp','E','F','F sharp','G','G sharp','A','A sharp','B'][i%12]+(i<12?(base/12-1):base/12));b.onpointerdown=e=>{e.preventDefault();pPlay(m,b)};b.onclick=e=>{if(!e.detail)pPlay(m,b)};$(id).appendChild(b);if(base===60)pMap['awsedftgyhujk'[i]]=[m,b]}});
+document.addEventListener('keydown',e=>{const k=pMap[e.key.toLowerCase()];if(k&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!$('pianoCard').classList.contains('tabhide')&&!$('teddyCard').classList.contains('open')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))pPlay(...k)});
+function showTab(t){bubSet(false);Object.entries(PAGES).forEach(([k,a])=>a.forEach(e=>e.classList.toggle('tabhide',k!==t)));document.querySelectorAll('.tabbar button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>b.dataset.tab==='teddy'?tOpen():showTab(b.dataset.tab));
+$('tFab').onclick=tOpen;bubStage.classList.add('paused');showTab('home');
+</script>
+<script>
+(function(){
+const t=(en,hi)=>lang==='en'?en:hi;
+function card(id){const c=document.createElement('section');c.className='card span12';c.id=id;return c}
+const per=card('dueCard'),dia=card('diaryCard');
+per.innerHTML='<h2 id="dueH"></h2><div class="response" id="dueText" role="status"></div><label class="tiny" for="dueAhead" id="dueL" style="display:block;margin-top:10px"></label><select id="dueAhead"><option>3</option><option>5</option><option>7</option><option>10</option></select><button class="btn" id="dueCal" style="margin-top:10px"></button><div class="tiny" id="dueNote" style="margin-top:6px"></div>';
+dia.innerHTML='<h2 id="diH"></h2><div class="muted" id="diSub"></div><textarea id="diText" rows="3" maxlength="500" style="width:100%;margin-top:10px"></textarea><button class="btn" id="diSave" style="margin-top:8px"></button> <span class="tiny" id="diMsg" role="status"></span><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><button class="pill" id="diPrev" aria-label="Previous month">‹</button><b id="diMonth"></b><button class="pill" id="diNext" aria-label="Next month">›</button></div><div id="diGrid"></div>';
+$('moodCard').after(dia);$('moodCard').before(per);
+PAGES.home.push(per,dia);if($('moodCard').classList.contains('tabhide')){per.classList.add('tabhide');dia.classList.add('tabhide')}
+let notes=jget('pcz_diary',{}),sel=dkey(new Date()),view=new Date();view.setDate(1);
+const EM={low:'🥺',pain:'😭',tired:'😴',better:'😊'};
+function next(){const v=$('lastDate').value;if(!v||v>dkey(new Date()))return null;const d=new Date(v+'T00:00:00');d.setDate(d.getDate()+Math.min(45,Math.max(21,+$('cycleLen').value||28)));return d}
+function due(){const n=next(),today=new Date();today.setHours(0,0,0,0);
+$('dueH').textContent=t('Period reminder 🩸','Period reminder 🩸');$('dueL').textContent=t('Remind me this many days before','Kitne din pehle yaad dilaun');$('dueCal').textContent=t('📅 Add to phone calendar','📅 Phone calendar mein jodo');$('dueNote').textContent=t('Open the downloaded file to save it. The calendar can then remind you even when this page is closed.','Download hui file kholkar save karo. Phir page band ho tab bhi calendar yaad dila sakta hai.');
+$('dueCal').disabled=!n||n<today;
+if(!n){$('dueText').textContent=t('Add your last period date in the Tracker tab.','Tracker tab mein pichhle period ki date daalo.');return}
+const left=Math.round((n-today)/864e5),day=fmt(n);
+$('dueText').textContent=left>0?t('Next period in about '+left+' day(s), around '+day+'.','Agla period lagbhag '+left+' din mein, '+day+' ke aas-paas.'):left===0?t('Your period is expected today.','Aaj period aane ki umeed hai.'):t('Expected date was '+day+'. If it started, update it in the Tracker tab.','Umeed wali date '+day+' thi. Shuru ho gaya ho to Tracker tab mein update karo.')}
+function grid(){$('diH').textContent=t('Mood diary 📔','Mood diary 📔');$('diSub').textContent=t('Pick a mood above, write a little, and tap a date to read it again.','Upar mood chuno, thoda likho, aur purana padhne ke liye date dabao.');$('diText').placeholder=t('How was your day?','Aaj ka din kaisa tha?');$('diSave').textContent=t('Save note','Note save karo');
+const y=view.getFullYear(),m=view.getMonth();$('diMonth').textContent=view.toLocaleDateString('en-IN',{month:'long',year:'numeric'});const g=$('diGrid');g.innerHTML='';
+for(let i=0;i<view.getDay();i++)g.appendChild(document.createElement('span'));
+for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=dkey(new Date(y,m,d)),b=document.createElement('button');b.textContent=d+' '+(EM[moodLog[k]]||(notes[k]?'📝':''));if(k===sel)b.className='sel';b.disabled=k>dkey(new Date());b.onclick=()=>{sel=k;$('diText').value=notes[k]||'';$('diMsg').textContent=k;grid()};g.appendChild(b)}}
+$('diText').value=notes[sel]||'';
+$('diSave').onclick=()=>{const v=$('diText').value.trim();if(v)notes[sel]=v;else delete notes[sel];const ok=sset('pcz_diary',JSON.stringify(notes));grid();$('diMsg').textContent=ok?t('Saved for ','Save ho gaya: ')+sel:t('Could not save on this device.','Is device par save nahi hua.')};
+$('diPrev').onclick=()=>{view.setMonth(view.getMonth()-1);grid()};$('diNext').onclick=()=>{view.setMonth(view.getMonth()+1);grid()};
+$('dueAhead').value=sget('pcz_ahead')||'7';$('dueAhead').onchange=()=>{sset('pcz_ahead',$('dueAhead').value);renderReminder()};
+$('dueCal').onclick=()=>{const n=next();if(!n)return;const day=dkey(n).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LittleSpace//EN','BEGIN:VEVENT','UID:period-'+day+'@littlespace','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day,'SUMMARY:Period expected 🌸','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Period coming soon','TRIGGER:-P'+$('dueAhead').value+'D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='period-reminder.ics';a.click()};
+const all=()=>{due();grid()};
+document.addEventListener('click',e=>{if(e.target.closest('.mood,#clearYes,#langBtn,#saveCycle,#perClear,[data-tab]'))setTimeout(all,0)});
+all();renderReminder();
+})();
+</script>
+<script>
+(function(){
+const t=(en,hi)=>lang==='en'?en:hi,esc=v=>String(v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const card=id=>{const c=document.createElement('section');c.className='card span12';c.id=id;return c};
+const ch=card('chartCard'),rp=card('reportCard');
+ch.innerHTML='<h2 id="chH"></h2><h3 id="chC"></h3><div id="chCycle"></div><h3 id="chP"></h3><div id="chPain"></div>';
+rp.innerHTML='<h2 id="rpH"></h2><div class="muted" id="rpSub"></div><button class="btn" id="rpShow" style="margin-top:10px"></button> <button class="btn ghost" id="rpSave" style="display:none"></button><div id="rpView" style="overflow-x:auto;margin-top:10px"></div>';
+$('docCard').before(ch,rp);PAGES.track.push(ch,rp);if($('cycleCard').classList.contains('tabhide')){ch.classList.add('tabhide');rp.classList.add('tabhide')}
+const isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d),day=d=>new Date(d+'T00:00:00');
+const nice=d=>day(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const starts=()=>jget('pcz_periods',[]).filter(isDay).sort();
+const gaps=()=>starts().slice(1).map((d,i)=>({d,n:Math.round((day(d)-day(starts()[i]))/864e5)}));
+const logs=()=>Object.entries(jget('pcz_symptoms',{})).filter(([k,v])=>isDay(k)&&v).sort();
+function bars(data,max,label){const w=Math.max(data.length,6)*44;return '<svg viewBox="0 0 '+w+' 150" style="width:100%;max-width:560px" role="img" aria-label="'+label+'">'+data.map((x,i)=>{const h=Math.max(2,x.n/max*100),c=i*44+22;return '<rect x="'+(c-13)+'" y="'+(122-h)+'" width="26" height="'+h+'" rx="6" fill="#d9668f"/><text x="'+c+'" y="'+(116-h)+'" text-anchor="middle" font-size="12" fill="currentColor">'+x.n+'</text><text x="'+c+'" y="140" text-anchor="middle" font-size="10" fill="currentColor">'+esc(day(x.d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</text>'}).join('')+'</svg>'}
+function draw(){$('chH').textContent=t('Cycle history 📊','Cycle history 📊');$('chC').textContent=t('Cycle length (days)','Cycle kitne din ka raha');$('chP').textContent=t('Pain in your last 10 logs (0 to 10)','Pichhle 10 logs mein dard (0 se 10)');
+const g=gaps(),p=logs().slice(-10).map(([d,v])=>({d,n:Math.min(10,Math.max(0,+v.p||0))}));
+$('chCycle').innerHTML=g.length?bars(g,Math.max(...g.map(x=>x.n)),'Cycle length chart'):'<div class="tiny">'+t('Save at least two period start dates to see this.','Kam se kam do period ki start date save karo.')+'</div>';
+$('chPain').innerHTML=p.length?bars(p,10,'Pain chart'):'<div class="tiny">'+t('Save a symptom log to see this.','Symptom log save karo, phir yahan dikhega.')+'</div>';
+$('rpH').textContent=t('Doctor report 🩺','Doctor report 🩺');$('rpSub').textContent=t('A summary of your period dates and symptoms. The report is in English. Your diary notes are not included.','Aapki period dates aur symptoms ka summary. Report English mein hai. Diary notes isme nahi aate.');$('rpShow').textContent=t('Make report','Report banao');$('rpSave').textContent=t('⬇ Download report','⬇ Report download karo')}
+function report(){const st=starts(),g=gaps(),l=logs().slice(-90),n=g.map(x=>x.n);
+const table=(head,rows)=>rows.length?'<table border="1" cellpadding="6" style="border-collapse:collapse;font-size:13px"><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>':'<p>No entries saved.</p>';
+return '<h2>Period and symptom summary</h2><p>Made on '+nice(dkey(new Date()))+'. Self-recorded; some entries may be missing.</p><p>Usual period length entered: '+esc($('periodLen').value)+' days.'+(n.length?' Cycle length between saved dates: average '+Math.round(n.reduce((a,b)=>a+b,0)/n.length)+', shortest '+Math.min(...n)+', longest '+Math.max(...n)+' days.':'')+'</p><h3>Period start dates</h3>'+table(['Start date','Days since previous'],st.map((d,i)=>[nice(d),i?g[i-1].n:'-']))+'<h3>Symptom log</h3>'+table(['Date','Pain (0-10)','Flow','Cramps'],l.map(([d,v])=>[nice(d),v.p,v.f,v.c]))}
+$('rpShow').onclick=()=>{$('rpView').innerHTML=report();$('rpSave').style.display=''};
+$('rpSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Period report</title><body style="font-family:sans-serif;padding:16px">'+report()],{type:'text/html'}));a.download='doctor-report.html';a.click()};
+document.addEventListener('click',e=>{if(e.target.closest('#saveCycle,#logSave,#perClear,#langBtn,[data-tab]'))setTimeout(()=>{draw();if($('rpView').innerHTML)$('rpView').innerHTML=report()},0)});
+draw();
+})();
+</script>
+<script>
+(function(){
+const move=(el,tab)=>{if(!el)return;PAGES.home=PAGES.home.filter(e=>e!==el);PAGES[tab].push(el);
+const onTab=!$('cycleCard').classList.contains('tabhide')?'track':!$('musicCard').classList.contains('tabhide')?'relax':'';el.classList.toggle('tabhide',onTab!==tab)};
+const after=(el,ref)=>ref.after(el);
+move(inCard('.tiles'),'relax');move($('foodCard'),'track');move($('backupCard'),'track');move(inCard('#noteText'),'relax');
+after($('foodCard'),$('docCard'));after($('backupCard'),$('foodCard'));
+const g=$('diGrid'),head=g.previousElementSibling,b=document.createElement('button');b.className='btn ghost';b.id='diToggle';b.style.cssText='display:block;margin-top:12px';head.before(b);
+let open=false;const show=()=>{g.style.display=open?'':'none';head.style.display=open?'flex':'none';b.textContent=open?(lang==='en'?'Hide calendar':'Calendar band karo'):(lang==='en'?'📅 Show calendar':'📅 Calendar dekho')};
+b.onclick=()=>{open=!open;show()};$('langBtn').addEventListener('click',()=>setTimeout(show,0));show();
+})();
+</script>
+<script>
+(function(){
+const KEY='lsfy_bio';
+const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const can=()=>window.isSecureContext&&window.PublicKeyCredential?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false):Promise.resolve(false);
+const use=document.createElement('button');use.className='btn';use.id='bioUnlock';use.textContent='👆 Unlock with fingerprint';use.style.cssText='display:none;margin:0 auto 10px';$('pinForgot').before(use);
+const set=document.createElement('button');set.className='btn ghost';set.id='bioSet';const msg=document.createElement('p');msg.className='tiny';msg.id='bioMsg';$('pinState').after(set,msg);
+function show(){const on=!!sget(KEY)&&!!sget('pcz_pin');use.style.display=on?'block':'none';set.textContent=on?'Turn off fingerprint':'👆 Turn on fingerprint'}
+use.onclick=async()=>{try{await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:un(sget(KEY)),transports:['internal']}],userVerification:'required',timeout:60000}});pinFails=0;unlock()}catch(e){$('pinMsg').textContent='Fingerprint did not work. Enter your PIN.'}};
+set.onclick=async()=>{msg.textContent='';
+if(sget(KEY)&&sget('pcz_pin')){localStorage.removeItem(KEY);msg.textContent='Fingerprint turned off.';return show()}
+if(!sget('pcz_pin')){msg.textContent='Set a PIN first. It is the backup if fingerprint fails.';return}
+if(!await can()){msg.textContent='Fingerprint is not available here. Open the site with https in Chrome or Safari, on a phone with screen lock set up.';return}
+try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'A Little Space For You'},user:{id:rnd(),name:'me',displayName:'Me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});sset(KEY,b64(c.rawId));msg.textContent='Fingerprint is on.';show()}catch(e){msg.textContent='Could not turn it on. Please try again.'}};
+$('pinOff').addEventListener('click',()=>setTimeout(()=>{if(!sget('pcz_pin'))localStorage.removeItem(KEY);show()},0));
+$('pinSet').addEventListener('click',()=>setTimeout(show,0));
+if(!sget('pcz_pin'))try{localStorage.removeItem(KEY)}catch(e){}
+show();
+})();
+</script>
+<script>
+(()=>{
+// ===== YAHAN APNI DETAILS DAALO =====
+const UPI_ID='av8867687@okicici';
+const UPI_NAME='Little Space';  // apna naam yahan likh sakte ho
+// ====================================
+const g=id=>document.getElementById(id),t=(en,hi)=>lang==='en'?en:hi,amt=g('dnAmt'),qr=g('dnQr'),msg=g('dnMsg');
+const link=()=>{const a=Math.floor(Number(amt.value));
+if(!UPI_ID){msg.textContent=t('Donations are not set up yet.','Donation abhi set up nahi hua hai.');return null}
+if(!(a>=1)){msg.textContent=t('Enter an amount of at least ₹1.','Kam se kam ₹1 likho.');return null}
+msg.textContent='';
+return 'upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+a+'&cu=INR&tn='+encodeURIComponent('Website support')};
+const draw=()=>{const l=link();qr.innerHTML='';if(l)new QRCode(qr,{text:l,width:180,height:180});qr.style.display=l?'block':'none'};
+const hide=()=>{qr.style.display='none';qr.innerHTML='';msg.textContent=''};
+[20,50,100,500].forEach(v=>{const b=document.createElement('button');b.className='pill';b.textContent='₹'+v;b.onclick=()=>{amt.value=v;hide()};g('dnAmts').appendChild(b)});
+amt.oninput=hide;
+const apps=document.createElement('div');apps.style.cssText='display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px';
+g('dnPay').parentNode.after(apps);
+[['GPay','tez://upi/pay'],['PhonePe','phonepe://pay'],['Paytm','paytmmp://pay'],['Other UPI app','upi://pay']].forEach(([name,base])=>{
+const x=document.createElement('a');x.href='#';x.target='_top';x.style.textDecoration='none';x.className='btn secondary';x.textContent=name;
+x.onclick=e=>{const l=link();if(!l)e.preventDefault();else{const pkg={GPay:'com.google.android.apps.nbu.paisa.user',PhonePe:'com.phonepe.app',Paytm:'net.one97.paytm'}[name];
+x.href=pkg&&/Android/i.test(navigator.userAgent)?l.replace('upi://','intent://')+'#Intent;scheme=upi;package='+pkg+';end':l.replace('upi://pay',base);msg.textContent=t('If the app did not open, use the QR code.','App nahi khula toh QR code use karo.')}};apps.appendChild(x)});
+g('dnPay').onclick=()=>{if(link())apps.style.display=apps.style.display==='none'?'flex':'none'};
+g('dnQrBtn').onclick=()=>{if(!link())return;if(window.QRCode)return draw();
+const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=draw;
+s.onerror=()=>{s.remove();msg.textContent=t('QR could not load. Copy the UPI ID instead.','QR load nahi hua. UPI ID copy kar lo.')};document.body.appendChild(s)};
+g('dnCopy').onclick=()=>{
+const ok=()=>msg.textContent=t('Copied: ','Copy ho gaya: ')+UPI_ID;
+const old=()=>{const i=document.createElement('textarea');i.value=UPI_ID;i.readOnly=true;i.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(i);i.focus();i.select();i.setSelectionRange(0,99);
+let done=false;try{done=document.execCommand('copy')}catch(e){}i.remove();
+if(done)ok();else{msg.textContent='UPI ID: '+UPI_ID;msg.style.userSelect=msg.style.webkitUserSelect='text'}};
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(UPI_ID).then(ok,old);else old()};
+const text=()=>{g('dnH').textContent=t('Support this little space 💗','Is chhoti si jagah ko support karo 💗');
+g('dnSub').textContent=t('If it helped you, you can chip in for future improvements. Totally your choice, everything stays free.','Agar achha laga, toh aage ke updates ke liye kuch de sakte ho. Poori tarah aapki marzi, sab kuch free hi rahega.');
+g('dnPay').textContent=t('Pay with UPI app','UPI app se pay karo');g('dnQrBtn').textContent=t('Show QR code','QR code dikhao');g('dnCopy').textContent=t('Copy UPI ID','UPI ID copy karo');
+g('dnNote').textContent=t('Under 18? Please ask a parent first.','18 se kam ho? Pehle mummy-papa se pooch lo.')};
+g('langBtn').addEventListener('click',()=>setTimeout(text,0));text();
+(PAGES.support=PAGES.support||[]).push(g('donateCard'));
+})();
+</script>
+<script>
+// Teddy ki extra jaankari: [pattern, English, Hinglish]. Sabse upar wala pehle match hota hai.
+KB.unshift(...[
+['bad touch|touch(ed|es|ing)? me|abus|molest|forced? me|zabardasti|galat tarike|chhua|छुआ|ज़बरदस्ती','This is not your fault. Get to a safe place and tell an adult you trust. You can call Childline 1098 if you are under 18, or 112 in danger.','Isme tumhari koi galti nahi hai. Surakshit jagah jao aur kisi bharose wale bade ko batao. 18 se kam ho to Childline 1098, aur khatre mein 112 par call karo.'],
+['weight ?loss|lose weight|diet(ing)? to|skip(ping)? (meals?|food)|starv|vomit after|wazan (kam|ghata)|patl[ai] ho|वज़?न','Your body needs regular food, especially while growing and on periods. I will not suggest skipping meals. If food or weight is worrying you, please talk to a doctor or someone you trust.','Body ko time par khana chahiye, khaaskar badhti umar aur periods mein. Khana chhodne ki salah main nahi doonga. Khane ya wazan ki tension ho to doctor ya kisi bharose wale se baat karo.'],
+['consent|sahmati|marzi ke bina','Consent means a clear, free yes. You can say no or change your mind at any time. Pressure or silence is not a yes.','Consent matlab saaf aur apni marzi se haan. Tum kabhi bhi mana kar sakti ho ya mann badal sakti ho. Dabav ya chuppi haan nahi hoti.'],
+['condom|contracept|birth control|protection|गर्भनिरोध','Condoms lower the risk of pregnancy and infections. Other methods need a doctor\'s advice. Waiting until you are an adult and ready is completely okay.','Condom pregnancy aur infection ka khatra kam karta hai. Baaki tareeke doctor se poochho. Bade hone aur ready hone tak rukna bilkul theek hai.'],
+['\\bsti\\b|\\bstd\\b|\\bhiv\\b|aids','STIs are infections passed through sexual contact. Many show no signs, so testing matters. Condoms lower the risk, and doctors can treat or manage them.','STI yaun sambandh se phailne wale infection hain. Kai mein lakshan nahi dikhte, isliye test zaroori hai. Condom khatra kam karta hai aur doctor ilaaj karte hain.'],
+['\\bsex\\b|sambhog|सेक्स','Sex is something for adults who both freely agree. In reproduction, a sperm can join an egg and start a pregnancy. You can ask me about consent, protection or infections.','Sex bade logon ke beech aur dono ki marzi se hota hai. Sperm aur egg milne se pregnancy shuru ho sakti hai. Mujhse consent, protection ya infection ke baare mein poochho.'],
+['pcos|pcod','PCOS is a hormone condition. It can cause irregular periods, acne or extra hair growth. A doctor can check with tests and help manage it.','PCOS ek hormone wali condition hai. Irregular period, pimples ya zyada baal ho sakte hain. Doctor test karke sambhalne mein madad karte hain.'],
+['anemi|anaemi|khoon ki kami|iron','Low iron can make you tired, dizzy or pale. Eat greens, chana, rajma, dates and jaggery, with lemon or amla. Get a blood test before taking iron tablets.','Iron kam ho to thakan, chakkar ya peelapan ho sakta hai. Saag, chana, rajma, khajoor, gud lo, saath mein nimbu ya amla. Iron ki goli se pehle blood test karao.'],
+['thyroid','Thyroid problems can change weight, energy and periods. A simple blood test checks it.','Thyroid se wazan, energy aur period badal sakte hain. Ek simple blood test se pata chalta hai.'],
+['diabet|sugar ki|madhumeh','Diabetes means blood sugar stays high. Strong thirst, frequent urine and tiredness can be signs. Please get a blood test.','Diabetes mein blood sugar zyada rehta hai. Zyada pyaas, baar-baar peshab aur thakan lakshan ho sakte hain. Blood test karao.'],
+['\\buti\\b|burning (urine|pee)|peshab.*jalan|jalan.*peshab','Burning when you pee can be a urine infection. Drink water and see a doctor soon, quickly if you have fever or back pain.','Peshab mein jalan urine infection ho sakta hai. Paani piyo aur jaldi doctor ko dikhao, bukhar ya kamar dard ho to turant.'],
+['white discharge|discharge|safed paani|khujli|itch','Clear or white discharge without a bad smell is often normal. Itching, bad smell, or green or yellow colour needs a doctor.','Bina badbu wala saaf ya safed discharge aam taur par normal hai. Khujli, badbu, hara ya peela rang ho to doctor ko dikhao.'],
+['dengue|malaria','Both spread by mosquitoes and can cause high fever. See a doctor and get tested. Do not take ibuprofen or aspirin if dengue is possible.','Dono machhar se phailte hain aur tez bukhar aata hai. Doctor se test karao. Dengue ka shak ho to ibuprofen ya aspirin mat lo.'],
+['fever|bukhar|बुखार','Rest and drink fluids. See a doctor if fever is high, lasts more than 2 days, or comes with rash, breathing trouble or confusion.','Aaram karo aur paani piyo. Tez bukhar ho, 2 din se zyada rahe, ya rash, saans ki dikkat ho to doctor ko dikhao.'],
+['cold|cough|sardi|khansi|zukam','Warm fluids, steam from a safe distance and rest can help. See a doctor for breathing trouble or a cough lasting over 2 weeks.','Garam cheezein piyo, door se bhaap lo aur aaram karo. Saans ki dikkat ya 2 hafte se zyada khansi ho to doctor ko dikhao.'],
+['loose motion|diarr|dast','Take small sips of ORS, mixed exactly as the packet says. See a doctor for blood, high fever, very little urine or if it lasts over 2 days.','ORS thoda-thoda piyo, packet par likhe tareeke se ghol kar. Khoon, tez bukhar, bahut kam peshab ya 2 din se zyada ho to doctor ko dikhao.'],
+['vagina|vulva|yoni|private part|योनि','The vulva is the outer part and the vagina is the passage inside, leading to the uterus. Period blood comes out through it. Wash only outside with water, and see a doctor for pain, itching or bad smell.','Vulva bahar ka hissa hai aur vagina andar ka raasta jo uterus tak jaata hai. Period ka khoon wahin se aata hai. Sirf bahar paani se saaf karo. Dard, khujli ya badbu ho to doctor ko dikhao.'],
+['\\banus\\b|\\banal\\b|latrine wali jagah|piles|bawaseer','The anus is the opening where stool leaves the body. Wipe front to back. Fibre and water help prevent constipation. See a doctor for bleeding, pain or a lump.','Anus wo raasta hai jahan se potty bahar aati hai. Aage se peeche ki taraf saaf karo. Fibre aur paani kabz se bachate hain. Khoon, dard ya gaanth ho to doctor ko dikhao.'],
+['uterus|womb|bachchedani|bacchedani|cervix|गर्भाशय','The uterus is where a pregnancy grows. Its lining sheds during a period. The cervix is its narrow opening into the vagina.','Uterus yaani bachchedani mein pregnancy badhti hai. Period mein iski andar ki parat nikalti hai. Cervix iska patla muh hai jo vagina mein khulta hai.'],
+['ovar(y|ies)|andashay|अंडाशय','You usually have two ovaries. They hold eggs and make the hormones estrogen and progesterone.','Aam taur par do ovaries hoti hain. Inmein eggs hote hain aur ye estrogen aur progesterone hormone banati hain.'],
+['breast|boobs|stan\\b|स्तन','Breasts grow during puberty, and uneven size is common. Tenderness before periods is common too. See a doctor for a new lump or discharge.','Puberty mein breast badhte hain aur size thoda alag hona aam hai. Period se pehle dard bhi ho sakta hai. Nayi gaanth ya discharge ho to doctor ko dikhao.'],
+['penis|testic|ling\\b','The penis passes urine and sperm. The testicles make sperm and hormones. Pain or swelling there needs a doctor quickly.','Penis se peshab aur sperm bahar aate hain. Testicles sperm aur hormone banate hain. Wahan dard ya soojan ho to jaldi doctor ko dikhao.'],
+['kidney|gurda','Two kidneys filter your blood and make urine.','Do kidneys khoon saaf karti hain aur peshab banati hain.'],
+['liver|jigar','The liver processes food and medicines and helps clear harmful substances.','Liver khana aur dawai process karta hai aur nuksan wali cheezein hatane mein madad karta hai.'],
+['lungs?\\b|phephd','Lungs take in oxygen and breathe out carbon dioxide.','Phephde oxygen andar lete hain aur carbon dioxide bahar nikalte hain.'],
+['(what is (the |a )?|about )(heart|brain)|(heart|brain|dimag) (kya|kaise)','The heart pumps blood around your body. The brain controls thoughts, feelings and movement.','Heart poore body mein khoon pump karta hai. Brain soch, feelings aur movement control karta hai.'],
+['khichdi|खिचड़ी','Khichdi: wash half cup rice and half cup moong dal. Cook with 3 cups water, turmeric and salt for 3 whistles. Add jeera tadka in ghee.','Khichdi: aadha cup chawal aur aadha cup moong dal dho lo. 3 cup paani, haldi, namak ke saath 3 seeti lagao. Ghee mein jeera ka tadka do.'],
+['soup|सूप','Tomato soup: boil 3 tomatoes with a little ginger, blend, strain, then simmer with salt and pepper.','Tomato soup: 3 tamatar thoda adrak daal kar ubalo, peeso, chhaano, phir namak aur kaali mirch daal kar pakao.'],
+['halwa|हलवा','Suji halwa: roast half cup suji in 2 spoons ghee. Add 1 and a half cups hot water carefully, then jaggery or sugar, and stir till thick.','Suji halwa: aadha cup suji 2 chammach ghee mein bhuno. Dhyan se dedh cup garam paani daalo, phir gud ya cheeni, gaadha hone tak chalao.'],
+['poha|पोहा','Poha: rinse 1 cup poha. Temper mustard seeds, onion and peanuts, add turmeric, salt and poha, cook 3 minutes, finish with lemon.','Poha: 1 cup poha dho lo. Rai, pyaaz, moongfali ka tadka do, haldi, namak aur poha daal kar 3 minute pakao, upar se nimbu.'],
+['ginger tea|adrak|chai','Ginger tea: boil grated ginger in a cup of water for 5 minutes, strain, and add a little honey if you like.','Adrak chai: ek cup paani mein ghisa adrak 5 minute ubalo, chhaano, chaaho to thoda shahad milao.'],
+['recipe|banau|banaye|रेसिपी','I know khichdi, tomato soup, suji halwa, poha and ginger tea. Which one shall we make?','Mujhe khichdi, tomato soup, suji halwa, poha aur adrak chai aati hai. Kaunsi banayein?'],
+['diet|healthy|what (to|should i) eat|kya kha|डाइट|क्या खा','Eat regular meals with dal or beans, roti or rice, vegetables, fruit, and curd or milk. Add greens and nuts, and drink water.','Time par khana khao: dal ya rajma, roti ya chawal, sabzi, phal, dahi ya doodh. Saag aur dry fruits bhi lo, aur paani piyo.']
+].map(x=>[new RegExp(x[0],'i'),x[1],x[2]]));
+</script>
+<script>
+(()=>{
+const FEEDBACK_EMAIL='01animeshorts@gmail.com';
+const g=id=>document.getElementById(id),t=(en,hi)=>lang==='en'?en:hi;
+const ITEMS=[['Pads or your usual period product','Pads ya jo tum use karti ho'],['Extra underwear','Extra underwear'],['Tissues or wipes','Tissue ya wipes'],['Bag for used items','Use ki hui cheezon ke liye bag'],['Water bottle','Paani ki bottle'],['A small snack','Halka snack'],['Medicine your doctor or parent approved','Doctor ya parents ki batayi dawai']];
+let done=[];try{done=JSON.parse(localStorage.getItem('pcz_kit'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('pcz_kit',JSON.stringify(done))}catch(e){}};
+const draw=()=>{g('ktH').textContent=t('Period kit checklist 🎒','Period kit checklist 🎒');g('ktSub').textContent=t('Pack these in your bag.','Ye sab bag mein rakh lo.');g('ktReset').textContent=t('Clear all','Sab hatao');
+g('ktList').textContent='';ITEMS.forEach((it,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:flex;gap:10px;align-items:center;padding:8px 0';c.type='checkbox';c.style.width='auto';c.checked=done.includes(i);
+c.onchange=()=>{done=c.checked?[...done,i]:done.filter(x=>x!==i);save();count()};l.append(c,document.createTextNode(t(it[0],it[1])));g('ktList').appendChild(l)});count();
+g('fbH').textContent=t('Tell us what you think 💬','Batao kaisa laga 💬');g('fbSub').textContent=t('Please do not include private health details.','Apni private health ki baatein mat likhna.');g('fbText').placeholder=t('What did you like? What is missing?','Kya achha laga? Kya kami hai?');g('fbSend').textContent=t('Send feedback','Feedback bhejo')};
+const count=()=>g('ktMsg').textContent=done.length+' / '+ITEMS.length+t(' packed',' pack ho gaye');
+g('ktReset').onclick=()=>{done=[];save();draw()};
+g('fbSend').onclick=()=>{const v=g('fbText').value.trim(),m=g('fbMsg');
+if(!v){m.textContent=t('Write something first.','Pehle kuch likho.');return}
+const btn=g('fbSend');btn.disabled=true;m.textContent=t('Sending...','Bhej rahe hain...');
+fetch('https://formsubmit.co/ajax/'+FEEDBACK_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Website feedback',message:v})})
+.then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw 0;g('fbText').value='';m.textContent=t('Feedback sent. Thank you!','Feedback bhej diya. Thank you!')})
+.catch(()=>{m.textContent=t('Could not send. Please try again later.','Nahi bhej paaye. Thodi der baad try karo.')})
+.finally(()=>{btn.disabled=false})};
+g('langBtn').addEventListener('click',()=>setTimeout(draw,0));draw();
+PAGES.home.push(g('kitCard'));(PAGES.support=PAGES.support||[]).push(g('fbCard'));
+})();
+</script>
+</body></html>
